@@ -4,6 +4,8 @@
 
 [美术总监指南](art-direction.md)　·　[玩法与关卡设计书](gameplay.md)　·　[UE 启动与验证](../../tools/README.md)　·　[图像和文化取材](../bishan/README.md)　·　[项目首页](../../README.md)
 
+[三册评审合订本 · 40 页 PDF](review-1.0.pdf)　2026 年 12 月 30 日排印，含目录、县志八景图录、关卡坐标和验收页。后续修订以本目录的 Markdown 为准。
+
 ![叩叩初见门环，项目已有 AI 辅助概念图](../preproduction/hero.webp)
 
 > 小时候，我够不到门环。外婆给我系了根红绳。

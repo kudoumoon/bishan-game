@@ -4,6 +4,8 @@
 
 ## 制作入口
 
+[打开 40 页三册评审合订本（PDF，约 5 MB）](docs/production/review-1.0.pdf)　美术从第 9 页开始，古八景图录在第 13 页，玩法从第 21 页开始，关卡坐标图在第 22 页。
+
 [游戏创作文档](docs/production/README.md) · [美术总监指南](docs/production/art-direction.md) · [玩法与关卡设计书](docs/production/gameplay.md) · [同类游戏研究](docs/production/references.md)
 
 **单人，先做 Windows 键鼠版。** 在 3D 木构里绕到侧面，借门环摆上窗沿。在 2D 剪纸里亲手剪出一条还回得来的路。在同屏双景里把影子留给木门，放低红绳，让门外的孩子也能碰到。三本设计书中的数值供灰盒验证，角色与场景造型由美术总监定稿。

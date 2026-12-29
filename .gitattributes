@@ -3,3 +3,4 @@
 *.uproject text eol=lf
 *.uasset binary
 *.umap binary
+*.pdf binary
