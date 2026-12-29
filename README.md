@@ -2,6 +2,8 @@
 
 青花小鱼叩叩在璧山大圆祥博物馆醒来。它穿过一排排花窗，发现一扇老门。门框上有四道高低不同的刻痕，门环下面系着一根小孩子才能用得上的长红绳。
 
+**璧山古八景取材**　[看八幅县志原图与四种画风](docs/bishan/README.md) · [实景图源与故事](docs/bishan/eight-views.md) · [三幕玩法和 UE 5.9 讨论](docs/bishan/design.md) · [80 条文化线索](docs/bishan/materials.md)。创意讨论稿，原有试玩和美术手记保持不变。
+
 **本轮美术与玩法预研**　[看角色、故事和三关方案](docs/preproduction/README.md) · [看生成记录](docs/preproduction/prompts.md)。下载仓库、解压并打开 [美术手记](docs/preproduction/index.html)，选择「双景试映」。拖动门景，再点「叩两下」和「看门后」。下图为概念插画。
 
 ![叩叩在博物馆里发现了红绳](docs/preproduction/hero.webp)
