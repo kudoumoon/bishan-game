@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>窗里有鱼 · 大圆祥博物馆美术选稿</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f1e7; color: #29241f; font-family: "Microsoft YaHei", sans-serif; }
+    main { width: min(94%, 1740px); margin: auto; padding: 2.4vw 0 2vw; }
+    header, footer, .bar, figcaption { display: flex; align-items: center; }
+    header { justify-content: space-between; margin-bottom: 1.55vw; border-bottom: 1px solid #aa9881; padding-bottom: 1.35vw; }
+    h1 { font: bold clamp(28px,3vw,54px) KaiTi, "STKaiti", serif; letter-spacing: .1em; margin: 0; }
+    header div { display: flex; flex-direction: column; gap: .35em; align-items: end; }
+    strong { font: bold clamp(18px,1.7vw,32px) "Songti SC",SimSun,serif; }
+    small { font-size: clamp(11px,1vw,18px); color: #846d58; letter-spacing: .1em; }
+    section { display: grid; grid-template-columns: repeat(2,1fr); column-gap: 1.7vw; row-gap: 1.55vw; }
+    button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; background: none; }
+    figure { margin: 0; }
+    figure button { display: block; width: 100%; cursor: zoom-in; }
+    img { width: 100%; display: block; }
+    figcaption { gap: .7em; padding: .7em 0 .35em; font-size: clamp(13px,1.27vw,22px); }
+    b { color: #a43c24; font: 700 1.16em Georgia, serif; }
+    h2 { margin: 0; font: 700 1.14em "Songti SC",SimSun,serif; }
+    span { color: #766452; font-size: .9em; margin-left: auto; }
+    footer { justify-content: space-between; border-top: 1px solid #c3b6a7; padding-top: 1vw; margin-top: 1vw; }
+    dialog { border: none; background: #171613; color: #fff7ed; max-width: 100vw; max-height: 100dvh; padding: 0; }
+    dialog::backdrop { background: #14120ffc; }
+    dialog img { max-height: calc(100dvh - 60px); width: auto; max-width: 100vw; margin: auto; }
+    .bar { gap: 1em; padding-inline: 10px; height: 60px; }
+    .bar button { font-size: 24px; width: 42px; height: 42px; }
+    .bar button:hover { background: #433f33; }
+    output { margin-right: auto; font-size: 17px; }
+    @media (max-width: 760px) {
+      main { padding: 24px 0; }
+      header { padding-bottom: 15px; margin-bottom: 16px; }
+      header div { align-items: flex-start; }
+      header, footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+      section { grid-template-columns: 1fr; row-gap: 20px; }
+      footer { margin-top: 15px; padding-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>窗里有鱼</h1>
+      <div><strong>璧山大圆祥博物馆 · 门、窗、匾馆</strong><small>单人闯关游戏　/　美术风格研究</small></div>
+    </header>
+    <section aria-label="点击任一画面放大对比">
+      <figure>
+        <button><img src="rubbing.webp" alt="红鱼拖着一道朱砂游过黑白拓印的门神门"></button>
+        <figcaption><b>A</b><h2>朱印拓片</h2><span>鱼尾蘸朱，游过的地方留下拓印</span></figcaption>
+      </figure>
+      <figure>
+        <button><img src="miniature.webp" alt="木作微缩展厅中，两尊木雕门神一笑一怒"></button>
+        <figcaption><b>B</b><h2>掌中木作</h2><span>瓷鱼碰响木榫，门神一笑一嗔</span></figcaption>
+      </figure>
+      <figure>
+        <button><img src="print.webp" alt="撞色年画中，两位大门神低头看着一条小小的鱼"></button>
+        <figcaption><b>C</b><h2>门神撞色</h2><span>门神的目光，偷偷跟着小鱼跑</span></figcaption>
+      </figure>
+      <figure>
+        <button><img src="blueprint.webp" alt="蓝色测绘图里的金橙小鱼与拆开的古建构件"></button>
+        <figcaption><b>D</b><h2>蓝晒拆木</h2><span>沿白线合拢榫卯，拼回老屋</span></figcaption>
+      </figure>
+      <figure>
+        <button><img src="pixels.webp" alt="像素化的深蓝展厅里，成排老门之间透出暖光"></button>
+        <figcaption><b>E</b><h2>像素夜巡</h2><span>闭馆后，循着门缝里的光前进</span></figcaption>
+      </figure>
+      <figure>
+        <button><img src="shadows.webp" alt="半透明影偶伸手相迎，窗花投出可以跳跃的影子"></button>
+        <figcaption><b>F</b><h2>透影戏匣</h2><span>灯一转，窗花的影子就成了桥</span></figcaption>
+      </figure>
+    </section>
+    <footer><small>画面取意于馆藏门神门、木雕花窗与匾额</small><small>AI 生成概念图 · 场景与角色为艺术演绎</small></footer>
+  </main>
+  <dialog aria-label="美术参考大图">
+    <img alt="">
+    <div class="bar">
+      <output aria-live="polite"></output>
+      <button id="prev" aria-label="上一张">←</button>
+      <button id="next" aria-label="下一张">→</button>
+      <button id="close" aria-label="关闭">×</button>
+    </div>
+  </dialog>
+  <script>
+    const figures = [...document.querySelectorAll('figure')];
+    const dialog = document.querySelector('dialog');
+    const largeImage = dialog.querySelector('img');
+    let current;
+    function show(index) {
+      current = (index + figures.length) % figures.length;
+      const figure = figures[current];
+      const image = figure.querySelector('img');
+      largeImage.src = image.src;
+      largeImage.alt = image.alt;
+      dialog.querySelector('output').textContent = figure.querySelector('b').textContent
+        + '　' + figure.querySelector('h2').textContent;
+      if (!dialog.open) dialog.showModal();
+    }
+    figures.forEach((figure, i) => {
+      figure.querySelector('button').onclick = () => show(i);
+    });
+    document.querySelector('#prev').onclick = () => show(current - 1);
+    document.querySelector('#next').onclick = () => show(current + 1);
+    document.querySelector('#close').onclick = () => dialog.close();
+    dialog.onkeydown = e => {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    };
+    dialog.onclick = e => {
+      if (e.target === dialog) dialog.close();
+    };
+  </script>
+</body>
+</html>

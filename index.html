@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>窗里有鱼 · 璧山大圆祥</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="spirits.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="game" aria-label="窗里有鱼，单人闯关游戏">
+    <canvas width="1280" height="720" aria-label="用左右方向键移动，空格跳跃。依次踏亮三道纹样，跳进右边的青花碗。"></canvas>
+    <header>
+      <div class="seal" aria-label="璧山">璧<br>山</div>
+      <div>
+        <h1>窗里有鱼<small>大圆祥博物馆</small></h1>
+        <div id="chapter"></div>
+      </div>
+    </header>
+    <nav aria-label="游戏控制">
+      <button id="audio" title="关闭音效" aria-label="关闭音效">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9H7L12 5V19L7 15H3Z"/>
+          <path class="sound" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/>
+          <path class="mute" d="M16 9L22 15M16 15L22 9"/>
+        </svg>
+      </button>
+      <button id="restart" title="重玩本关 (R)" aria-label="重玩本关">
+        <svg viewBox="0 0 24 24"><path d="M4.5 4V10H10M5 10A8 8 0 1 1 6.5 17.8"/></svg>
+      </button>
+      <button id="screen" title="切换全屏 (F)" aria-label="切换全屏">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg>
+      </button>
+    </nav>
+    <div class="guide">
+      <div id="hint" aria-live="polite"></div>
+      <div class="keys">
+        <kbd>←</kbd><kbd>→</kbd> 移动 <kbd id="jump-key">空格</kbd> 跳跃
+      </div>
+    </div>
+    <div class="touch">
+      <button data-action="left" aria-label="向左">←</button>
+      <button data-action="right" aria-label="向右">→</button>
+      <button data-action="jump" aria-label="跳跃">跃</button>
+    </div>
+    <section id="complete" hidden aria-live="polite">
+      <div class="chapter-end">
+        <div class="eyebrow">璧山 · 大圆祥博物馆</div>
+        <h2></h2>
+        <p></p>
+        <button id="next"></button>
+      </div>
+    </section>
+    <small>AI 生成场景 · AI 辅助创作</small>
+  </main>
+</body>
+</html>

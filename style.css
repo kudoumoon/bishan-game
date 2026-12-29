@@ -1,0 +1,113 @@
+* { box-sizing: border-box; }
+:root {
+  color: #fff4d7;
+  background: #060f19;
+  font-family: "STKaiti", "KaiTi", "FangSong", "Songti SC", "SimSun", serif;
+  --gold: #f1cd90;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+#game {
+  position: relative;
+  container-type: inline-size;
+  width: min(100vw, 177.7778vh);
+  width: min(100vw, 177.7778dvh);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a1d2a;
+}
+canvas { display: block; width: 100%; height: 100%; }
+header, nav, .guide, .touch, #game > small { position: absolute; }
+header, .guide { pointer-events: none; text-shadow: 0 2px 6px #010b15; }
+header { left: 3cqw; top: 2.3cqw; display: flex; align-items: center; gap: 1cqw; }
+.seal {
+  background: #a43623;
+  color: #ffe3bd;
+  box-shadow: inset 0 0 0 .19cqw #ab3825, inset 0 0 0 .27cqw #ffdfb5;
+  padding: .38cqw .44cqw;
+  font: bold 1.35cqw/1.15 "KaiTi", serif;
+  border-radius: .25cqw;
+  transform: rotate(-4deg);
+  text-shadow: none;
+}
+h1 { margin: 0; font-size: 2.55cqw; font-weight: bold; line-height: 1.1; letter-spacing: .3cqw; }
+#chapter { color: var(--gold); font-size: 1.25cqw; letter-spacing: .13cqw; margin-top: .44cqw; }
+nav { display: flex; top: 2.15cqw; right: 2.5cqw; gap: .65cqw; }
+button {
+  cursor: pointer;
+  color: inherit;
+  border: 1px solid #fdd49073;
+  background: #091626ab;
+  font: inherit;
+  padding: 0;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 2px solid #ffe3a6; outline-offset: 3px; }
+button:hover, button:active, .held { background: #805034a8; border-color: var(--gold); }
+nav button, .touch button { border-radius: 50%; width: 3.4cqw; height: 3.4cqw; display: grid; place-items: center; }
+svg { width: 1.65cqw; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+.mute, .off .sound { display: none; }
+.off .mute { display: block; }
+.guide { bottom: 2cqw; width: 100%; text-align: center; }
+#hint { font-size: 1.72cqw; letter-spacing: .12cqw; }
+#hint::before, #hint::after { content: "✦"; font-size: 1cqw; color: #daa76a; margin: 0 1.1cqw; vertical-align: middle; }
+.keys {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: .9cqw;
+  gap: .48cqw;
+  color: #e7deca;
+  font: 1.12cqw "Microsoft YaHei", sans-serif;
+}
+kbd {
+  font: inherit;
+  color: #ffebc5;
+  background: #192d3b;
+  line-height: 1.65cqw;
+  min-width: 2cqw;
+  padding: 0 .4cqw;
+  border-radius: .34cqw;
+  border: 1px solid #f3d59e7d;
+  box-shadow: 0 .13cqw 0 #dcb67f7a;
+}
+#jump-key { margin-left: 1cqw; min-width: 4cqw; }
+.touch { bottom: 1.7cqw; left: 2.6cqw; right: 2.6cqw; gap: 1cqw; display: none; pointer-events: none; }
+.touch button { width: 7.6cqw; height: 7.6cqw; font: bold 3.8cqw "KaiTi", serif; pointer-events: auto; }
+.touch button:last-child { margin-left: auto; }
+h1 small { font-size: 1.25cqw; color: var(--gold); padding-left: .8em; letter-spacing: .13em; }
+#game > small { bottom: .65cqw; right: 1.3cqw; opacity: .8; font: .89cqw "Microsoft YaHei", sans-serif; }
+#complete {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse, #021321ed, #02101bc2);
+  animation: in .45s both;
+}
+#complete[hidden] { display: none; }
+.chapter-end { text-align: center; max-width: 72cqw; }
+.eyebrow { color: var(--gold); font-size: 1.65cqw; letter-spacing: .45cqw; }
+h2 { font-size: 4.3cqw; font-weight: normal; letter-spacing: .5cqw; margin: 2cqw 0; }
+p { line-height: 2; font-size: 1.8cqw; margin: 0 auto 3cqw; text-wrap: balance; }
+#next { font-size: 1.65cqw; padding: .95cqw 2.2cqw; background-color: #903b29; border-color: #f9cf8b; }
+#next:hover { background-color: #b35237; }
+@keyframes in { from { opacity: 0; } to { opacity: 1; } }
+@media (pointer: coarse), (max-width: 680px) {
+  .touch { display: flex; }
+  .keys { display: none; }
+  #game > small { right: 14cqw; bottom: .4cqw; font-size: 1.15cqw; }
+  .guide { bottom: 4.25cqw; }
+  #hint { font-size: 2.1cqw; }
+  nav button { width: 5cqw; height: 5cqw; }
+  svg { width: 2.5cqw; }
+}
