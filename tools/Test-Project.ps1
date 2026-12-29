@@ -10,11 +10,14 @@ foreach ($plugin in 'EditorScriptingUtilities','PythonScriptPlugin') {
     if ($enabled.Count -ne 1) { throw "Missing editor plugin: $plugin" }
 }
 $maps = Get-Content -LiteralPath "$game\Config\DefaultEngine.ini" -Encoding UTF8
+if ($maps -match '^\s*SecurityToken\s*=\s*\S+') {
+    throw 'Local Android File Server settings detected. Keep device credentials out of git.'
+}
 foreach ($name in 'EditorStartupMap','GameDefaultMap') {
     if ("$name=/Engine/Maps/Entry" -notin $maps) { throw "Update project and editor probe for $name." }
 }
 $workspace = Get-Content -LiteralPath "$root\Bishan.code-workspace" -Encoding UTF8 -Raw | ConvertFrom-Json
-foreach ($action in 'Open','Check','Doctor','Compiler','Smoke','Package') {
+foreach ($action in 'Open','Check','Doctor','Compiler','Smoke','Package','Shipping') {
     $task = @($workspace.tasks.tasks | Where-Object { $_.label -eq "Bishan $action" })
     if ($task.Count -ne 1 -or $task[0].args[-1] -ne $action) { throw "Missing VS Code task: $action" }
 }

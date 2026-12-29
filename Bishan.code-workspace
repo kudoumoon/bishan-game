@@ -114,6 +114,22 @@
           "Package"
         ],
         "problemMatcher": []
+      },
+      {
+        "label": "Bishan Shipping",
+        "type": "process",
+        "command": "powershell.exe",
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/tools/Bishan.ps1",
+          "-Action",
+          "Shipping"
+        ],
+        "problemMatcher": []
       }
     ]
   }

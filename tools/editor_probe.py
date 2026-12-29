@@ -13,9 +13,11 @@ def probe():
     expected = Path(os.environ["BISHAN_EXPECT_PROJECT"]).resolve(strict=True)
     if not project.samefile(expected) or not version.startswith("5.9."):
         raise RuntimeError(f"Unexpected Unreal project or build: {project}, {version}")
-    if not unreal.EditorAssetLibrary.does_asset_exist("/Engine/Maps/Entry"):
-        raise RuntimeError("Missing default engine map /Engine/Maps/Entry")
-    report = {"project": str(project), "version": version, "map": "/Engine/Maps/Entry"}
+    # A commandlet can run before the asset registry has scanned engine content.
+    world = unreal.load_object(None, "/Engine/Maps/Entry.Entry")
+    if not isinstance(world, unreal.World):
+        raise RuntimeError("Could not load /Engine/Maps/Entry as a World")
+    report = {"project": str(project), "version": version, "map": world.get_path_name().split(".")[0]}
     Path(os.environ["BISHAN_REPORT"]).write_text(json.dumps(report), encoding="utf-8")
     unreal.log("Bishan project probe passed")
 

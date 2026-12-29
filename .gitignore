@@ -1,5 +1,6 @@
 # Unreal generates these locally. Keep Config, Content, Source and plugins in git.
 /Unreal/**/Binaries/
+/Unreal/**/Build/**/FileOpenOrder/
 /Unreal/**/DerivedDataCache/
 /Unreal/**/Intermediate/
 /Unreal/**/Saved/

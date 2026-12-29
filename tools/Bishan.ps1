@@ -1,7 +1,7 @@
 #requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('Open','Check','Doctor','Compiler','Smoke','Package')]
+    [ValidateSet('Open','Check','Doctor','Compiler','Smoke','Package','Shipping')]
     [string]$Action = 'Doctor',
     [string]$EngineRoot = $env:BISHAN_UE_ROOT,
     [string]$DataRoot = $env:BISHAN_DATA_ROOT
@@ -25,6 +25,18 @@ function Find-Engine {
         $apps = (Get-Content -Raw -Encoding UTF8 -LiteralPath $manifest | ConvertFrom-Json).InstallationList
         $installed = @($apps | Where-Object { $_.AppName -eq 'UE_5.9' } | ForEach-Object { $_.InstallLocation.TrimEnd('\') })
     }
+    # Current Epic Online Services installs may only register individual .item records.
+    $items = Join-Path $env:ProgramData 'Epic\EpicGamesLauncher\Data\Manifests'
+    if (Test-Path -LiteralPath $items -PathType Container) {
+        foreach ($record in Get-ChildItem -LiteralPath $items -Filter '*.item' -File) {
+            try {
+                $app = Get-Content -Raw -Encoding UTF8 -LiteralPath $record.FullName | ConvertFrom-Json
+                if ($app.AppName -eq 'UE_5.9' -and $app.bIsIncompleteInstall -eq $false -and $app.InstallLocation) {
+                    $installed += $app.InstallLocation.TrimEnd('\')
+                }
+            } catch { Write-Verbose "Skipping unreadable launcher record $($record.Name)" }
+        }
+    }
     if ($EngineRoot) {
         $paths = @($EngineRoot)
     } else {
@@ -33,7 +45,8 @@ function Find-Engine {
     foreach ($path in ($paths | Select-Object -Unique)) {
         if (!(Test-Path -LiteralPath $path -PathType Container)) { continue }
         $path = (Get-Item -LiteralPath $path).FullName.TrimEnd('\')
-        if ((Test-Path -LiteralPath "$path\.egstore") -and $installed -notcontains $path) {
+        if ((Test-Path -LiteralPath "$path\.egstore\.lock") -or
+            ((Test-Path -LiteralPath "$path\.egstore") -and $installed -notcontains $path)) {
             Write-Warning "Epic has not finished registering $path"
             continue
         }
@@ -93,7 +106,7 @@ function Test-Editor([string]$engine) {
 
 try {
     if ($Action -eq 'Compiler') { Test-Compiler; exit 0 }
-    if ($Action -in @('Check','Doctor','Smoke','Package')) {
+    if ($Action -in @('Check','Doctor','Smoke','Package','Shipping')) {
         & "$PSScriptRoot\Test-Project.ps1"
         & "$PSScriptRoot\Test-Design.ps1"
         if ($Action -eq 'Check') { exit 0 }
@@ -113,17 +126,27 @@ try {
     }
 
     Test-Editor $ue
-    if ($Action -eq 'Package') {
-        $archive = New-OutputDirectory ('Packages\Win64-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+    if ($Action -in @('Package','Shipping')) {
+        $config = if ($Action -eq 'Shipping') { 'Shipping' } else { 'Development' }
+        $archive = New-OutputDirectory ('Packages\Win64-' + $config + '-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
         $options = @('BuildCookRun', "-project=$project", '-installed', '-nop4', '-unattended',
-            '-platform=Win64', '-clientconfig=Development', '-nocompileeditor',
+            '-platform=Win64', "-clientconfig=$config", '-nocompileeditor',
             '-cook', '-stage', '-pak', '-archive', "-archivedirectory=$archive", '-utf8output')
+        if ($config -eq 'Shipping') { $options += @('-nodebuginfo', '-compressed') }
         if (Test-Path -LiteralPath (Join-Path (Split-Path $project) 'Source')) { $options += '-build' }
         & "$ue\Engine\Build\BatchFiles\RunUAT.bat" @options
         if ($LASTEXITCODE -ne 0) { throw "RunUAT failed ($LASTEXITCODE)." }
         $exe = Get-ChildItem -LiteralPath $archive -File -Recurse -Filter 'Bishan.exe' | Select-Object -First 1
         if (!$exe -or !$exe.Length) { throw "No Bishan.exe found under $archive." }
-        Write-Host "[OK] Development package: $($exe.FullName)"
+        Write-Host "[OK] $config package: $($exe.FullName)"
+        if ($config -eq 'Shipping') {
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            $zip = $archive + '.zip'
+            [IO.Compression.ZipFile]::CreateFromDirectory($archive, $zip)
+            $size = (Get-Item -LiteralPath $zip).Length
+            Write-Host ("[OK] ZIP: {0} ({1:N1} MB)" -f $zip, ($size / 1000000))
+            if ($size -gt 500000000) { Write-Warning 'Over the suggested 500 MB. Review assets before submission.' }
+        }
     }
 } catch {
     [Console]::Error.WriteLine("[FAIL] $($_.Exception.Message)")
