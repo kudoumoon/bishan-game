@@ -1,0 +1,83 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root { color-scheme: dark; --gold: #f1c48b; --paper: #fff0d9; --dim: #aec0c0 }
+body {
+  margin: 0; min-height: 100svh; color: var(--paper);
+  background: radial-gradient(ellipse at 40% 0, #213940, transparent 75%), #101a1e;
+  font: 15px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;
+}
+button {
+  font: inherit; cursor: pointer; border: none; color: inherit;
+  padding: 0; background: none; touch-action: manipulation;
+}
+button:hover { color: var(--gold) }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+svg { display: block }
+main { width: min(94%, 1500px, max(840px, (100svh - 244px) * 1.77778)); margin: auto; padding-bottom: 20px }
+header, .brand, .actions, section, .pages, nav button { display: flex; align-items: center }
+header { height: 71px; justify-content: space-between }
+.brand, .actions, section { gap: 16px }
+h1,h2 { font-family: "STKaiti","KaiTi","Noto Serif SC","Songti SC",serif; margin: 0; letter-spacing: .09em }
+h1 { font-size: 26px }
+.brand span { border-left: 1px solid #67808a; padding-left: 16px; color: var(--dim); letter-spacing: .1em; font-size: 13px }
+.accent { color: var(--gold); font-size: 14px; letter-spacing: .1em; padding: 9px 2px }
+.accent:hover { color: white }
+#expand { padding: 9px; margin-right: -9px }
+#stage { position: relative; aspect-ratio: 16/9; box-shadow: 0 10px 44px #050c1440; background: #111 }
+#stage:fullscreen { width: min(100vw,177.7778vh); height: min(100vh,56.25vw); margin: auto }
+#plate,#pair,#wash,#diffusion,#split { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0 }
+#stage img { user-select: none; pointer-events: none }
+#pair { --cut: 50%; overflow: hidden }
+#wash { clip-path: inset(0 calc(100% - var(--cut)) 0 0) }
+#fish { position: absolute; width: 16%; height: auto; top: 48%; left: 21%; filter: drop-shadow(0 6px 8px #281b2344) }
+#reply { position: absolute; left: 49.8%; width: .5%; height: 70%; top: 19%; background: #fffcd4; box-shadow: 0 0 25px 7px #ffb757; opacity: 0; transition: opacity .1s }
+#divide {
+  position: absolute; left: clamp(20px,var(--cut),100% - 20px); width: 1px; top: 0; bottom: 0;
+  background: linear-gradient(transparent,#fff6d4 16%, #fff6d4 86%, transparent);
+}
+#divide b { position: absolute; top: 77%; left: 50%; transform: translate(-50%,-50%);
+  background: #223539; box-shadow: 0 2px 16px #1b1418a8; border: 1px solid #fff0ca;
+  font: 22px/38px Georgia; width: 40px; text-align: center; border-radius: 50% }
+#split { opacity: 0; cursor: ew-resize; touch-action: pan-y; appearance: none }
+#split::-webkit-slider-thumb { appearance: none; width: 1px; height: 100% }
+#split::-moz-range-thumb { width: 1px; height: 100% }
+#pair:has(input:focus-visible) b { outline: 3px solid #e64724 }
+section { min-height: 87px; justify-content: space-between; padding: 10px 0 }
+h2 { font-size: 21px; font-weight: 500; line-height: 1.5 }
+p { margin: 2px 0 0; font-size: 14px; color: var(--dim) }
+.pages { gap: 12px; white-space: nowrap; margin-right: -6px }
+.pages span { letter-spacing: .12em; font: 13px Georgia; color: var(--gold) }
+.pages button { padding: 6px; font: 23px Georgia }
+#knock { margin-left: auto; color: #231913; background: var(--gold); padding: 7px 21px; white-space: nowrap; border-radius: 2px }
+#knock:hover { background: var(--paper) }
+#knock:disabled { opacity: .65; cursor: wait }
+nav { display: grid; grid-template-columns: repeat(6,1fr); gap: 12px; border-top: 1px solid #ffffff24; padding-top: 12px }
+nav button { border-bottom: 2px solid transparent; gap: 12px; color: #d2d6d1; padding: 4px 0 10px; text-align: left }
+nav button[aria-current] { color: var(--gold); border-color: var(--gold) }
+nav img { width: 42%; max-width: 100px; aspect-ratio: 16/9; opacity: .64 }
+nav button:is([aria-current],:hover) img { opacity: 1 }
+small { display: block; color: var(--dim); font-size: 11px; letter-spacing: .1em }
+@media(max-width: 880px) {
+  main { width: 96% }
+  header { padding: 0 6px }
+  nav { gap: 6px }
+  nav button { flex-direction: column; align-items: stretch; text-align: center; gap: 6px }
+  nav img { width: 100%; max-width: none }
+  .brand span { display: none }
+}
+@media(max-width: 630px) {
+  main { width: 100% }
+  header { padding: 0 14px; height: 64px }
+  .brand,.actions { gap: 9px }
+  .brand svg { width: 40px }
+  h1,h2 { font-size: 19px }
+  section { position: relative; flex-wrap: wrap; padding: 15px; gap: 8px }
+  .caption { width: 100% }
+  .pages { position: absolute; top: 9px; right: 14px; gap: 4px }
+  p { margin-top: 8px; font-size: 13px }
+  #knock { margin-left: 0; padding: 7px 16px; font-size: 14px }
+  nav { padding: 10px; gap: 8px; grid-template-columns: repeat(3,1fr) }
+  nav button { font-size: 13px }
+  small { letter-spacing: 0; font-size: 10px }
+  #divide b { line-height: 27px; width: 29px }
+}

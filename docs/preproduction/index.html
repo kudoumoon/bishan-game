@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122026">
+  <title>窗里有鱼 · 大圆祥博物馆美术手记</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="koukou.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <main id="book">
+    <header>
+      <div class="brand">
+        <svg width="56" height="38" viewBox="0 0 56 38" aria-hidden="true">
+          <circle cx="10" cy="20" r="8.5" fill="none" stroke="#e1af6a" stroke-width="3"/>
+          <path d="M26 10Q27 1 36 2L42 11" fill="#799bbe"/>
+          <path d="M19 20C21 3 48 0 53 18S24 38 19 20" fill="#f8e8cc"/>
+          <path d="M20 17Q15 21 20 23L10 34 18 31 23 21Z" fill="#e86443"/>
+          <path d="M33 16C26 14 26 24 33 22C32 28 42 27 39 22C46 24 45 13 39 16C41 9 31 10 33 16Z" fill="none" stroke="#3b608a" stroke-width="1.8"/>
+          <circle cx="47" cy="17" r="2.2" fill="#1c282c"/>
+        </svg>
+        <h1>窗里有鱼</h1>
+        <span>璧山大圆祥博物馆 · 美术手记</span>
+      </div>
+      <div class="actions">
+        <button id="enter" class="accent">双景试映 <span aria-hidden="true">↗</span></button>
+        <button id="expand" aria-label="全屏看图" title="全屏看图 (F)">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="stage">
+      <img id="plate" src="hero.webp" alt="青花小鱼仰望木门上系着红绳的铜环">
+      <div id="pair" hidden>
+        <img id="wash" src="wash.webp" alt="">
+        <canvas id="diffusion" width="1440" height="810" hidden></canvas>
+        <canvas id="fish" width="384" height="256" aria-label="实时三维的叩叩"></canvas>
+        <div id="reply"></div>
+        <div id="divide" aria-hidden="true"><b>‹ ›</b></div>
+        <input id="split" type="range" min="0" max="1000" value="500" aria-label="水墨覆盖范围" step="1">
+      </div>
+    </div>
+    <section aria-live="polite">
+      <div class="caption">
+        <h2 id="heading">够不着的门环</h2>
+        <p id="line">小时候，我够不着门环。外婆给我系了根红绳。</p>
+      </div>
+      <button id="knock" hidden>叩两下</button>
+      <div class="pages">
+        <button id="prev" title="上一幅 (←)" aria-label="上一幅">←</button>
+        <span id="count">01 / 06</span>
+        <button id="next" title="下一幅 (→)" aria-label="下一幅">→</button>
+      </div>
+    </section>
+    <nav aria-label="选择画稿">
+      <button aria-current="true"><img src="hero.webp" alt=""><span><small>序 · 主视觉</small>初见</span></button>
+      <button><img src="model.webp" alt=""><span><small>角色 · 动作</small>叩叩</span></button>
+      <button><img src="lattice.webp" alt=""><span><small>壹 · 横版</small>花窗借影</span></button>
+      <button><img src="tenon.webp" alt=""><span><small>贰 · 纵深</small>榫卯归位</span></button>
+      <button><img src="threshold.webp" alt=""><span><small>叁 · 可交互</small>门里有人</span></button>
+      <button><img src="memory.webp" alt=""><span><small>尾声 · 记忆</small>红绳</span></button>
+    </nav>
+  </main>
+</body>
+</html>
