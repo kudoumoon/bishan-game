@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1510" viewBox="0 0 1280 1510" role="img" aria-labelledby="title desc">
+<title id="title">窗里有鱼 · 三幕关卡坐标图</title>
+<desc id="desc">蓝绿为纸或木构支撑，棕色为木梁，朱红为动作路径。第一幕从固定支点摆到宽台，第二幕保留纸筋，第三幕接缝、借影、送绳。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#17383A">
+<rect x="0" y="0" width="1280" height="1510" rx="0" fill="#F8F5EC"/>
+<rect x="0" y="0" width="1280" height="129" rx="0" fill="#17383A"/>
+<text x="48" y="61" font-size="36" font-weight="700" text-anchor="start" fill="#FFFEF9">窗里有鱼   /   三幕关卡坐标图</text>
+<text x="49" y="101" font-size="21" font-weight="400" text-anchor="start" fill="#DCE5DD">按鱼中心读坐标。X 向右，Z 向上。1 U 先按鱼身直径 30 厘米试摆。</text>
+<text x="1224" y="57" font-size="20" font-weight="700" text-anchor="end" fill="#EECB8F">灰盒评审   01</text>
+<text x="1224" y="96" font-size="19" font-weight="400" text-anchor="end" fill="#FFFEF9">样本轨迹  ·  待实测</text>
+<rect x="36" y="158" width="590" height="440" rx="15" fill="#FFFEF9"/>
+<rect x="654" y="158" width="590" height="440" rx="15" fill="#FFFEF9"/>
+<rect x="65" y="185" width="53" height="38" rx="5" fill="#17383A"/>
+<text x="91.5" y="213" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFEF9">A1</text>
+<text x="135" y="213" font-size="25" font-weight="700" text-anchor="start" fill="#17383A">松手后，能否落到宽台？</text>
+<rect x="682" y="185" width="53" height="38" rx="5" fill="#17383A"/>
+<text x="708.5" y="213" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFEF9">B2</text>
+<text x="752" y="213" font-size="25" font-weight="700" text-anchor="start" fill="#17383A">剪完以后，哪里还能借力？</text>
+<text x="65" y="260" font-size="19" font-weight="400" text-anchor="start" fill="#526863">3D 木构  /  摆动平面侧视</text>
+<text x="682" y="260" font-size="19" font-weight="400" text-anchor="start" fill="#526863">2D 纸面  /  短口展开状态</text>
+<line x1="82" y1="436" x2="166" y2="436" stroke="#136E6D" stroke-width="8" stroke-dasharray="none"/>
+<line x1="436.2" y1="498.4" x2="545.4" y2="498.4" stroke="#97633D" stroke-width="8" stroke-dasharray="none"/>
+<line x1="275" y1="290.4" x2="165.8" y2="436" stroke="#526863" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="275" y1="290.4" x2="351.9" y2="455.3" stroke="#17383A" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M165.8 436 A182 182 0 0 0 351.9 455.3" stroke="#A53C2E" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M351.9 455.3 Q419.0 424.0 486.1 498.4" stroke="#A53C2E" stroke-width="4" fill="none" stroke-dasharray="9 6"/>
+<circle cx="275" cy="290.4" r="9" stroke="#17383A" fill="#FFFEF9" stroke-width="3"/>
+<circle cx="165.8" cy="436" r="7" stroke="#A53C2E" fill="#FFFEF9" stroke-width="3"/>
+<circle cx="351.9" cy="455.3" r="7" stroke="#A53C2E" fill="#A53C2E" stroke-width="3"/>
+<circle cx="486.1" cy="498.4" r="7" stroke="#A53C2E" fill="#FFFEF9" stroke-width="3"/>
+<text x="300" y="301" font-size="19" font-weight="400" text-anchor="start" fill="#17383A">固定扣 (0, 2.8)</text>
+<text x="75" y="401" font-size="18" font-weight="400" text-anchor="start" fill="#136E6D">起摆 −2.1</text>
+<text x="388" y="426" font-size="19" font-weight="700" text-anchor="start" fill="#A53C2E">25° 松手</text>
+<text x="486" y="540" font-size="19" font-weight="700" text-anchor="middle" fill="#97633D">落点 4.06</text>
+<text x="66" y="570" font-size="19" font-weight="400" text-anchor="start" fill="#526863">虚线段按切速 6 U/s 验算，不加空中修正。</text>
+<rect x="784.4" y="320" width="154" height="16" rx="0" fill="#F8E1D9"/>
+<line x1="692" y1="328" x2="784.4" y2="328" stroke="#136E6D" stroke-width="8" stroke-dasharray="none"/>
+<line x1="938.4" y1="328" x2="964.8" y2="328" stroke="#136E6D" stroke-width="13" stroke-dasharray="none"/>
+<line x1="964.8" y1="328" x2="991.2" y2="328" stroke="#136E6D" stroke-width="8" stroke-dasharray="none"/>
+<line x1="991.2" y1="328" x2="1204.6" y2="328" stroke="#97633D" stroke-width="8" stroke-dasharray="none"/>
+<line x1="736" y1="451.2" x2="859.2" y2="451.2" stroke="#136E6D" stroke-width="8" stroke-dasharray="none"/>
+<line x1="1088" y1="504" x2="1180.4" y2="504" stroke="#97633D" stroke-width="8" stroke-dasharray="none"/>
+<line x1="951.6" y1="328" x2="859.2" y2="451.2" stroke="#526863" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="951.6" y1="328" x2="1016.7" y2="467.6" stroke="#17383A" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M859.2 451.2 A154 154 0 0 0 1016.7 467.6" stroke="#A53C2E" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M1016.7 467.6 Q1073.5 441.1 1130.2 504" stroke="#A53C2E" stroke-width="4" fill="none" stroke-dasharray="9 6"/>
+<circle cx="951.6" cy="328" r="9" stroke="#17383A" fill="#FFFEF9" stroke-width="3"/>
+<circle cx="859.2" cy="451.2" r="7" stroke="#A53C2E" fill="#FFFEF9" stroke-width="3"/>
+<circle cx="1016.7" cy="467.6" r="7" stroke="#A53C2E" fill="#A53C2E" stroke-width="3"/>
+<circle cx="1130.2" cy="504" r="7" stroke="#A53C2E" fill="#FFFEF9" stroke-width="3"/>
+<text x="861.4" y="310" font-size="17" font-weight="700" text-anchor="middle" fill="#A53C2E">短口 2.1–5.6</text>
+<text x="999.6" y="376" font-size="18" font-weight="700" text-anchor="start" fill="#136E6D">纸筋扣 5.9</text>
+<text x="1022.8" y="308" font-size="18" font-weight="400" text-anchor="start" fill="#97633D">常驻台 7.2</text>
+<circle cx="1008.8" cy="328" r="5" stroke="#97633D" fill="#FFFEF9" stroke-width="2"/>
+<text x="736" y="427" font-size="18" font-weight="400" text-anchor="start" fill="#136E6D">下槽 3.8</text>
+<text x="1128.92" y="537" font-size="18" font-weight="400" text-anchor="middle" fill="#97633D">右岸 9.0–11.1</text>
+<text x="682" y="570" font-size="19" font-weight="400" text-anchor="start" fill="#526863">全开至 6.8 会撤掉纸筋。撤回一折即可再试。</text>
+<rect x="36" y="624" width="1208" height="832" rx="15" fill="#FFFEF9"/>
+<rect x="65" y="652" width="53" height="38" rx="5" fill="#17383A"/>
+<text x="91.5" y="680" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFEF9">C1</text>
+<text x="135" y="680" font-size="25" font-weight="700" text-anchor="start" fill="#17383A">推边界接路</text>
+<text x="1211" y="679" font-size="20" font-weight="400" text-anchor="end" fill="#526863">同屏双景  /  共用一扇 20 U 宽的门</text>
+<line x1="100" y1="748" x2="100" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="100" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">0</text>
+<line x1="208" y1="748" x2="208" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="208" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">2</text>
+<line x1="316" y1="748" x2="316" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="316" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">4</text>
+<line x1="424" y1="748" x2="424" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="424" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">6</text>
+<line x1="532" y1="748" x2="532" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="532" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">8</text>
+<line x1="640" y1="748" x2="640" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="640" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">10</text>
+<line x1="748" y1="748" x2="748" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="748" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">12</text>
+<line x1="856" y1="748" x2="856" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="856" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">14</text>
+<line x1="964" y1="748" x2="964" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="964" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">16</text>
+<line x1="1072" y1="748" x2="1072" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="1072" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">18</text>
+<line x1="1180" y1="748" x2="1180" y2="1112" stroke="#DFE6DF" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="1180" y="733" font-size="18" font-weight="400" text-anchor="middle" fill="#526863">20</text>
+<line x1="262" y1="788" x2="694" y2="788" stroke="#136E6D" stroke-width="11" stroke-dasharray="none"/>
+<line x1="802" y1="788" x2="1018" y2="788" stroke="#97633D" stroke-width="11" stroke-dasharray="none"/>
+<line x1="802" y1="759" x2="802" y2="810" stroke="#A53C2E" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="814" y="774" font-size="17" font-weight="400" text-anchor="start" fill="#A53C2E">b = 13</text>
+<text x="83" y="795" font-size="20" font-weight="700" text-anchor="start" fill="#17383A">初始</text>
+<text x="1045" y="794" font-size="19" font-weight="700" text-anchor="start" fill="#A53C2E">缺口 2 U</text>
+<line x1="262" y1="868" x2="640" y2="868" stroke="#136E6D" stroke-width="11" stroke-dasharray="none"/>
+<line x1="640" y1="868" x2="1018" y2="868" stroke="#97633D" stroke-width="11" stroke-dasharray="none"/>
+<line x1="640" y1="839" x2="640" y2="890" stroke="#A53C2E" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="652" y="854" font-size="17" font-weight="400" text-anchor="start" fill="#A53C2E">b = 10</text>
+<text x="83" y="875" font-size="20" font-weight="700" text-anchor="start" fill="#17383A">接通</text>
+<text x="1045" y="874" font-size="19" font-weight="700" text-anchor="start" fill="#136E6D">可从右向左走</text>
+<line x1="694" y1="788" x2="802" y2="788" stroke="#A53C2E" stroke-width="3" stroke-dasharray="5 6"/>
+<text x="424" y="830" font-size="18" font-weight="400" text-anchor="middle" fill="#136E6D">墨边 3–11</text>
+<text x="931.6" y="830" font-size="18" font-weight="400" text-anchor="middle" fill="#97633D">木梁 9–17</text>
+<rect x="65" y="918" width="53" height="38" rx="5" fill="#17383A"/>
+<text x="91.5" y="946" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFEF9">C2</text>
+<text x="135" y="946" font-size="25" font-weight="700" text-anchor="start" fill="#17383A">把影子留在下座，向右摆过接缝</text>
+<line x1="289" y1="1078" x2="640" y2="1078" stroke="#136E6D" stroke-width="9" stroke-dasharray="none"/>
+<line x1="920.8" y1="1142.8" x2="1034.2" y2="1142.8" stroke="#97633D" stroke-width="9" stroke-dasharray="none"/>
+<rect x="661.6" y="952" width="70.2" height="193" rx="0" fill="#E7EEE8"/>
+<line x1="694" y1="952" x2="694" y2="1145" stroke="#4D7E7B" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="289" cy="1078" r="11" stroke="#17383A" fill="#FFFEF9" stroke-width="3"/>
+<circle cx="289" cy="1078" r="4" stroke="#17383A" fill="#17383A" stroke-width="3"/>
+<line x1="753.4" y1="926.8" x2="640" y2="1078" stroke="#526863" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="753.4" y1="926.8" x2="833.3" y2="1098.1" stroke="#17383A" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M640 1078 A189 189 0 0 0 833.3 1098.1" stroke="#A53C2E" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M833.3 1098.1 Q903.0 1065.6 972.6 1142.8" stroke="#A53C2E" stroke-width="4" fill="none" stroke-dasharray="9 6"/>
+<circle cx="753.4" cy="926.8" r="9" stroke="#17383A" fill="#FFFEF9" stroke-width="3"/>
+<circle cx="640" cy="1078" r="7" stroke="#A53C2E" fill="#FFFEF9" stroke-width="3"/>
+<circle cx="833.3" cy="1098.1" r="7" stroke="#A53C2E" fill="#A53C2E" stroke-width="3"/>
+<circle cx="972.6" cy="1142.8" r="7" stroke="#A53C2E" fill="#FFFEF9" stroke-width="3"/>
+<text x="289" y="1047" font-size="19" font-weight="400" text-anchor="middle" fill="#136E6D">下座 3.5</text>
+<text x="624" y="1058" font-size="18" font-weight="400" text-anchor="end" fill="#136E6D">槽口 10</text>
+<text x="776.4" y="933" font-size="18" font-weight="400" text-anchor="start" fill="#17383A">木扣 12.1</text>
+<text x="1009.9" y="1100" font-size="18" font-weight="400" text-anchor="middle" fill="#97633D">实梁 15.2–17.3</text>
+<text x="66" y="1123" font-size="20" font-weight="700" text-anchor="start" fill="#17383A">可起摆范围  10.4 ≤ b ≤ 11.7</text>
+<text x="66" y="1156" font-size="19" font-weight="400" text-anchor="start" fill="#526863">边界太靠左，纸边不够长。太靠右，木扣露不全。</text>
+<line x1="68" y1="1181" x2="1204" y2="1181" stroke="#E4E3D8" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="65" y="1206" width="53" height="38" rx="5" fill="#17383A"/>
+<text x="91.5" y="1234" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFEF9">C3</text>
+<text x="135" y="1234" font-size="25" font-weight="700" text-anchor="start" fill="#17383A">换影，伸梁，把绳结放到手心</text>
+<line x1="661.6" y1="1217" x2="661.6" y2="1430" stroke="#136E6D" stroke-width="2" stroke-dasharray="5 6"/>
+<line x1="679.96" y1="1242" x2="679.96" y2="1414.8" stroke="#A53C2E" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="679.96" cy="1242" r="9" stroke="#17383A" fill="#FFFEF9" stroke-width="3"/>
+<line x1="748" y1="1414.8" x2="920.8" y2="1414.8" stroke="#97633D" stroke-width="8" stroke-dasharray="9 4"/>
+<line x1="920.8" y1="1414.8" x2="1034.2" y2="1414.8" stroke="#97633D" stroke-width="9" stroke-dasharray="none"/>
+<line x1="679.96" y1="1301.4" x2="748" y2="1414.8" stroke="#BD9186" stroke-width="1.7" stroke-dasharray="4 4"/>
+<circle cx="679.96" cy="1301.4" r="5" stroke="#A53C2E" fill="#FFFEF9" stroke-width="3"/>
+<text x="640.96" y="1307.4" font-size="18" font-weight="400" text-anchor="end" fill="#A53C2E">第一痕   1.1 U</text>
+<line x1="679.96" y1="1339.2" x2="748" y2="1414.8" stroke="#BD9186" stroke-width="1.7" stroke-dasharray="4 4"/>
+<circle cx="679.96" cy="1339.2" r="5" stroke="#A53C2E" fill="#FFFEF9" stroke-width="3"/>
+<text x="640.96" y="1345.2" font-size="18" font-weight="400" text-anchor="end" fill="#A53C2E">第二痕   1.8 U</text>
+<line x1="679.96" y1="1377" x2="748" y2="1414.8" stroke="#BD9186" stroke-width="1.7" stroke-dasharray="4 4"/>
+<circle cx="679.96" cy="1377" r="5" stroke="#A53C2E" fill="#FFFEF9" stroke-width="3"/>
+<text x="640.96" y="1383" font-size="18" font-weight="400" text-anchor="end" fill="#A53C2E">第三痕   2.5 U</text>
+<line x1="679.96" y1="1414.8" x2="748" y2="1414.8" stroke="#BD9186" stroke-width="1.7" stroke-dasharray="4 4"/>
+<circle cx="679.96" cy="1414.8" r="5" stroke="#A53C2E" fill="#A53C2E" stroke-width="3"/>
+<text x="640.96" y="1420.8" font-size="18" font-weight="400" text-anchor="end" fill="#A53C2E">第四痕   3.2 U</text>
+<circle cx="748" cy="1414.8" r="9" stroke="#17383A" fill="#FFFEF9" stroke-width="3"/>
+<text x="72" y="1296" font-size="21" font-weight="700" text-anchor="start" fill="#136E6D">换影后锁定 b = 10.4</text>
+<text x="72" y="1340" font-size="18" font-weight="400" text-anchor="start" fill="#526863">从梁上最左站位到四档绳结的距离</text>
+<text x="72" y="1376" font-size="22" font-weight="700" text-anchor="start" fill="#A53C2E">2.45  /  1.88  /  1.44  /  1.26 U</text>
+<text x="72" y="1415" font-size="18" font-weight="400" text-anchor="start" fill="#526863">均小于 3.8 U，还要逐档查遮挡。</text>
+<text x="795" y="1252" font-size="19" font-weight="700" text-anchor="start" fill="#17383A">右环 (10.74, 2.0)</text>
+<text x="795" y="1348" font-size="19" font-weight="700" text-anchor="start" fill="#97633D">左端站位 (12.0, −1.2)</text>
+<text x="795" y="1383" font-size="18" font-weight="400" text-anchor="start" fill="#97633D">虚线为换影后伸出的木梁</text>
+<text x="54" y="1492" font-size="17" font-weight="400" text-anchor="start" fill="#526863">A、B 使用各自局部坐标，C 各图沿用同一水平刻度。实物厚度、镜头和遮挡由灰盒验证。</text>
+</g>
+</svg>
