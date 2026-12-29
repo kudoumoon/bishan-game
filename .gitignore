@@ -1,0 +1,13 @@
+# Unreal generates these locally. Keep Config, Content, Source and plugins in git.
+/Unreal/**/Binaries/
+/Unreal/**/DerivedDataCache/
+/Unreal/**/Intermediate/
+/Unreal/**/Saved/
+/Unreal/**/*.sln
+/Unreal/**/*.slnx
+/Unreal/**/*.code-workspace
+/Unreal/**/.vscode/
+.vs/
+.idea/
+__pycache__/
+*.pyc

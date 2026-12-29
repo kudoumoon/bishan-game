@@ -1,0 +1,120 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.watcherExclude": {
+      "**/Intermediate/**": true,
+      "**/DerivedDataCache/**": true,
+      "**/Saved/**": true,
+      "**/Binaries/**": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Bishan Open",
+        "type": "process",
+        "command": "powershell.exe",
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/tools/Bishan.ps1",
+          "-Action",
+          "Open"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "Bishan Check",
+        "type": "process",
+        "command": "powershell.exe",
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/tools/Bishan.ps1",
+          "-Action",
+          "Check"
+        ],
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "Bishan Doctor",
+        "type": "process",
+        "command": "powershell.exe",
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/tools/Bishan.ps1",
+          "-Action",
+          "Doctor"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "Bishan Compiler",
+        "type": "process",
+        "command": "powershell.exe",
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/tools/Bishan.ps1",
+          "-Action",
+          "Compiler"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "Bishan Smoke",
+        "type": "process",
+        "command": "powershell.exe",
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/tools/Bishan.ps1",
+          "-Action",
+          "Smoke"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "Bishan Package",
+        "type": "process",
+        "command": "powershell.exe",
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/tools/Bishan.ps1",
+          "-Action",
+          "Package"
+        ],
+        "problemMatcher": []
+      }
+    ]
+  }
+}

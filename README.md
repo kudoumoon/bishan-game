@@ -2,6 +2,16 @@
 
 青花小鱼叩叩在璧山大圆祥博物馆醒来。它穿过一排排花窗，发现一扇老门。门框上有四道高低不同的刻痕，门环下面系着一根小孩子才能用得上的长红绳。
 
+## 制作入口
+
+[游戏创作文档](docs/production/README.md) · [美术总监指南](docs/production/art-direction.md) · [玩法与关卡设计书](docs/production/gameplay.md) · [同类游戏研究](docs/production/references.md)
+
+**单人，先做 Windows 键鼠版。** 在 3D 木构里绕到侧面，借门环摆上窗沿。在 2D 剪纸里亲手剪出一条还回得来的路。在同屏双景里把影子留给木门，放低红绳，让门外的孩子也能碰到。三本设计书中的数值供灰盒验证，角色与场景造型由美术总监定稿。
+
+[UE 5.9 工程与自动化说明](tools/README.md) · [VS Code 工作区](Bishan.code-workspace) · [启动脚本](Start-Bishan.cmd)。安装引擎后在本地双击启动脚本。目前 UE 工程只用于验证开发环境。现有网页小样依然可以独立试玩。
+
+## 取材和前期探索
+
 **璧山古八景取材**　[看八幅县志原图与四种画风](docs/bishan/README.md) · [实景图源与故事](docs/bishan/eight-views.md) · [三幕玩法和 UE 5.9 讨论](docs/bishan/design.md) · [80 条文化线索](docs/bishan/materials.md)。创意讨论稿，原有试玩和美术手记保持不变。
 
 **本轮美术与玩法预研**　[看角色、故事和三关方案](docs/preproduction/README.md) · [看生成记录](docs/preproduction/prompts.md)。下载仓库、解压并打开 [美术手记](docs/preproduction/index.html)，选择「双景试映」。拖动门景，再点「叩两下」和「看门后」。下图为概念插画。
