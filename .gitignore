@@ -12,3 +12,6 @@
 .idea/
 __pycache__/
 *.pyc
+
+# Original reference material stays outside version control.
+/local-references/

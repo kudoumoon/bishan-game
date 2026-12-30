@@ -24,6 +24,7 @@ window.createKoukou = function createKoukou(canvas) {
     varying vec3 n, p;
     varying float material;
     uniform float ink;
+    uniform vec4 petals;
     float mark(float d) { return 1.-smoothstep(-.65,.65,d); }
     float petal(vec2 q) { return length((q-vec2(7.,0.))*vec2(1.,2.1))-5.4; }
     // Brush marks follow the mesh, so the pattern stays on the glaze as it turns.
@@ -45,10 +46,12 @@ window.createKoukou = function createKoukou(canvas) {
         base = paper;
         gloss = .34;
         // Carved quatrefoil and crossbar, mirrored on both sides of the glaze.
-        vec2 q = abs(p.xy - vec2(34.,-1.));
+        vec2 local = p.xy - vec2(34.,-1.);
+        vec2 q = abs(local);
         float d = length(vec2(max(q.x,q.y)-14.,min(q.x,q.y)))-15.;
-        float flower = max(mark(abs(d)-2.7),mark(max(q.y-1.1,d)));
-        flower = max(flower, mark(min(petal(q),petal(q.yx))));
+        float found = q.x>q.y ? (local.x>0.?petals.y:petals.w) : (local.y>0.?petals.x:petals.z);
+        float flower = mark(abs(d)-2.7);
+        flower = max(flower, (.16+.84*found)*mark(min(petal(q),petal(q.yx))));
         flower = max(flower,mark(length(q)-1.8));
         base = mix(base,blue,flower);
         vec2 face = vec2(abs(p.z),p.y);
@@ -79,7 +82,10 @@ window.createKoukou = function createKoukou(canvas) {
       vec3 color = base * mix(vec3(.54,.57,.73),vec3(1.15,1.02,.88),mix(planes,light,.23));
       color += gloss * (smoothstep(.965,.99,shine + brush*.024) + .24*pow(shine,15.) + .32*rim);
       color += vec3(.18,.075,.02) * pow(max(0.,-N.y),4.) + .05*brush;
-      vec3 wash = base * (.94+.06*light+.045*brush);
+      float value = dot(base, vec3(.24,.65,.11));
+      if (material > 1.5 && material < 3.5) value = material > 2.5 ? .45 : .23;
+      float wet = clamp(value + brush*.07 + .09*light + .05*rim, .04, 1.);
+      vec3 wash = vec3(wet) - vec3(.055,.008,.01)*sin(wet*3.14);
       if (material > 3.5) wash += vec3(smoothstep(.975,.99,shine));
       gl_FragColor = vec4(mix(color,wash,ink),1.);
     }`;
@@ -173,14 +179,16 @@ window.createKoukou = function createKoukou(canvas) {
     gl.vertexAttribPointer(attribute, i === 3 ? 1 : 3, gl.FLOAT, false, 40, i*12);
   }
   const [angle, swing, wash] = ['yaw','flap','ink'].map(n => gl.getUniformLocation(program,n));
+  const petals = gl.getUniformLocation(program,'petals');
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0,0,0,0);
-  return function render(yaw = 0, flap = 0, ink = 0) {
+  return function render(yaw = 0, flap = 0, ink = 0, collected = 15) {
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(angle,yaw);
     gl.uniform1f(swing,flap);
     gl.uniform1f(wash,ink);
+    gl.uniform4f(petals,collected&1,(collected>>1)&1,(collected>>2)&1,(collected>>3)&1);
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
   };
 };

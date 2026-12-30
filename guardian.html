@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081722">
+  <title>窗里有鱼 · 守护篇 · 重庆璧山大圆祥博物馆</title>
+  <link rel="stylesheet" href="v2/game.css">
+  <script defer src="docs/preproduction/koukou.js"></script>
+  <script defer src="v2/lattice.js"></script>
+  <script defer src="v2/tenon.js"></script>
+  <script defer src="v2/threshold.js"></script>
+  <script defer src="v2/game.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="rosette" viewBox="-30 -30 60 60">
+      <path fill="none" stroke="currentColor" stroke-width="2.8" d="M-11 -11a11 11 0 0 1 22 0a11 11 0 0 1 0 22a11 11 0 0 1-22 0a11 11 0 0 1 0-22Z"/>
+      <path fill="currentColor" d="M0 0Q-6 -8 0 -15Q6 -8 0 0Q8 -6 15 0Q8 6 0 0Q6 8 0 15Q-6 8 0 0Q-8 6-15 0Q-8-6 0 0"/>
+    </symbol>
+    <symbol id="sound" viewBox="0 0 28 28">
+      <path d="M4 11H9L15 6V22L9 17H4Z"/><path class="wave" d="M18 10Q22 14 18 18M21 6Q29 14 21 22"/>
+      <path class="mute" d="M19 11L25 17M19 17L25 11"/>
+    </symbol>
+    <symbol id="full" viewBox="0 0 28 28"><path d="M5 11V5H11M17 5H23V11M23 17V23H17M11 23H5V17"/></symbol>
+    <symbol id="pause" viewBox="0 0 28 28"><path stroke-width="3" d="M10 6V22M18 6V22"/></symbol>
+  </svg>
+  <main id="play" aria-label="窗里有鱼，单人闯关">
+    <canvas id="world" width="1600" height="900" aria-label="游戏画面"></canvas>
+    <div id="home" class="screen">
+      <div class="location"><svg><use href="#rosette"/></svg>重庆 · 璧山大圆祥博物馆</div>
+      <h1>窗里有鱼<span>璧<br>山</span></h1>
+      <div class="epigraph">有一扇门，记得你小时候的身高。</div>
+      <div class="menu">
+        <button id="begin" class="painted" disabled>入画中</button>
+        <button id="chapters" disabled>分章游历</button>
+        <button id="journal" disabled>四瓣花笺 <small id="progress"></small></button>
+      </div>
+      <div class="credit">单人叙事解谜　·　AI 辅助创作</div>
+    </div>
+    <div id="hud" class="screen" hidden>
+      <header><span id="level"></span><span id="objective"></span></header>
+      <div id="hint" role="status"></div>
+      <div id="keys"></div>
+      <div id="pad">
+        <div><button data-action="left" aria-label="左移">←</button><button data-action="right" aria-label="右移">→</button></div>
+        <div id="vertical"><button data-action="up" aria-label="上">↑</button><button data-action="down" aria-label="下">↓</button></div>
+        <div><button data-action="jump">跃</button><button data-action="act">叩</button></div>
+      </div>
+    </div>
+    <div id="paper" class="screen" hidden>
+      <div class="page">
+        <div class="eyebrow"><svg id="flower" viewBox="-30 -30 60 60" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2.5" d="M-11 -11a11 11 0 0 1 22 0a11 11 0 0 1 0 22a11 11 0 0 1-22 0a11 11 0 0 1 0-22Z"/>
+          <g fill="currentColor"><path d="M0 0Q-6 -8 0 -15Q6 -8 0 0"/><path d="M0 0Q8 -6 15 0Q8 6 0 0"/><path d="M0 0Q6 8 0 15Q-6 8 0 0"/><path d="M0 0Q-8 6-15 0Q-8-6 0 0"/></g>
+        </svg><span id="chapter"></span></div>
+        <h2 id="title"></h2>
+        <p id="poem"></p>
+        <div id="reward"></div>
+        <button class="painted" id="forward"></button>
+        <button id="viewArt" hidden>赏画</button>
+      </div>
+    </div>
+    <button id="restore" aria-label="返回结算" hidden>返回结算</button>
+    <div id="tools">
+      <button id="volume" aria-label="关闭音效"><svg><use href="#sound"/></svg></button>
+      <button id="expand" aria-label="全屏"><svg><use href="#full"/></svg></button>
+      <button id="stop" aria-label="暂停" hidden><svg><use href="#pause"/></svg></button>
+    </div>
+    <div id="modal" class="screen" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
+      <section><div class="eyebrow">璧山大圆祥博物馆</div><h2 id="heading"></h2>
+        <div id="content"></div>
+        <button id="close" aria-label="返回">×</button>
+      </section>
+    </div>
+    <span id="alert" hidden></span>
+  </main>
+  <div id="rotate">横屏游玩，可看清窗影与门上的刻痕。</div>
+</body>
+</html>
