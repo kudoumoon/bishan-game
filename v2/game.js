@@ -6,11 +6,27 @@
   const titles = ['壹　花窗借影','贰　榫卯归位','叁　门里有人'];
   const scenery = ['gallery','hall','portal'];
   const inkScenes = ['spirit','bamboo','river','echo'];
-  const controls = ['左右移动　　空格 跳跃　　E 叩窗','左右移梁　　上下游动　　空格 腾起　　E 叩榫','左右移动　　空格 跳跃　　↑ 展墨　↓ 收墨　　E 轻叩'];
+  const controls = ['左右移动　　空格 跳跃　　E 叩窗','左键拖动环视　C 复位　← → 移梁　↑ ↓ 游动　空格 腾起　E 叩榫','左右移动　　空格 跳跃　　↑ 展墨　↓ 收墨　　E 轻叩'];
+  const goals = ['让亮瓣嵌进金槽，沿花影找到窗印','循着花纹，接好两道榫梁','合花取绳，把门环放到孩子够得着的地方'];
+  const lines = [
+    [
+      ['女儿','妈妈，墙上的花怎么跟着太阳走呀？'],
+      ['妈妈','大圆祥这座老厂房从前烧过碗。你瞧，阳光穿过木雕花窗，正好落进了碗里。'],
+      ['叩叩','咦，和我身上的青花一样！我去叩叩看，花影那头好像有个踮脚的小姑娘。']
+    ], [
+      ['小女孩','外婆，门环那么高，我踮起脚也够不着。你拖小木凳来做啥子呀？'],
+      ['外婆','先帮我把这凳脚安好嘛。凸出来的是榫，凹进去的是卯，合拢了才稳当。'],
+      ['叩叩','梁头也有这样的榫！换个角度看看，哪一个榫眼旁，刻着同一朵花？']
+    ], [
+      ['小女孩','外婆，原来这张小凳是给你坐的呀。现在，咱俩一样高了！'],
+      ['外婆','来，试试这根绳。往后你在门外叩两声，外婆就在里头应一声。'],
+      ['叩叩','大圆祥的老木门还记着她的身高。我要把画里的两半花拼好，替她找回那根绳。']
+    ]
+  ];
   const clues = [
-    '先跳到花窗下方。窗心亮起时叩一下，花影会承住你。\n第二室的绳子牵着两扇窗。先接好左边的影子，再去右窗补好另一半。',
-    '沿横梁左右游动，直到榫头和榫眼在一条线上。\n往前游到梁端再叩。第二道榫眼是竖的，得多叩一次，把榫头转正。',
-    '拖动墨线或用上下键显出落脚点。在刻痕旁叩击，借墨影跳往右上方。\n取绳后收墨，往左落到门环下。挂好绳子，用下键降到最低的刻痕，再叩两下。'
+    '跳上撑拱，叩一下让亮瓣落进金槽。\n第二室两枚金槽相向。左窗牵着两片影子，右窗只动自己。先对好左边。',
+    '按住鼠标左键或用手指拖动环视，C 复位。左右移梁，向前游到梁端再叩。\n第二道先看梁头的花纹，找到同纹的榫眼。叩一下转正，等木头停稳再叩合。',
+    '拖动墨线或用上下键显出落脚点。在刻痕旁叩击，借墨影跳往右上方。\n对齐两半窗花再叩击取绳。收墨，往左落到门环下。挂绳后降到最低刻痕，叩两声。'
   ];
   const verses = [
     ['一瓣 · 碗　／　天福碗厂旧址','碗里醒来',
@@ -49,12 +65,14 @@
   function petals() {return [1,2,4,8].filter(bit=>saved.petals&bit).length}
 
   // All impacts are synthesized locally. Their visible counterparts are drawn by the rooms.
-  let audio, output;
+  let audio, output, effects;
+  let idle=0, nextBubble=0, breathAt=-10, bubbleAt=-10, lastEffect='';
   function wakeSound() {
     if (!window.AudioContext || saved.muted) return;
     if (!audio) {
       audio=new AudioContext();
       output=audio.createGain(); output.connect(audio.destination);
+      effects=window.createFishEffects(audio,output);
     }
     if (audio.state==='suspended') audio.resume().catch(()=>{});
   }
@@ -73,6 +91,11 @@
     }
   }
   function fx(sound) {
+    lastEffect=sound;
+    if (['fall','bubble','yawn'].includes(sound)) {
+      if (!saved.muted) effects?.play(sound);
+      return;
+    }
     if (sound==='jump') hitWood(320,.2,.07,0,2.5);
     else if (sound==='wrong') hitWood(128,.3,.16,0,.46);
     else if (sound==='land') hitWood(220,.12,.07);
@@ -83,6 +106,7 @@
   function volumeIcon() {
     $('volume').classList.toggle('muted',saved.muted);
     $('volume').setAttribute('aria-label',saved.muted?'开启音效':'关闭音效');
+    if (saved.muted) effects?.silence();
     if (output) output.gain.value = saved.muted?0:1;
   }
   $('volume').onclick = () => {saved.muted=!saved.muted; wakeSound(); volumeIcon(); persist(); fx('knock')};
@@ -96,6 +120,27 @@
   const fishCanvas=document.createElement('canvas');
   fishCanvas.width=300;fishCanvas.height=200;
   const renderFish = window.createKoukou(fishCanvas);
+  let ring, lastPose;
+  function active() {
+    if (idle>=3) effects?.silence();
+    idle=0;breathAt=bubbleAt=-10;
+  }
+  function rest(dt) {
+    const busy=held.size || api.pointer || afterWin;
+    const s=stage.debug();
+    const moving=index===0 ? s.floor<0 || s.miss || s.crossing || s.turn || Math.abs(s.vx)>1
+      : index===1 ? s.spin || s.ending || (s.drive&&!s.locked)
+      : s.on<0 || s.phase===5;
+    if(busy||moving) {active();return}
+    idle+=dt;
+    if(idle>=3 && breathAt<0) {
+      breathAt=time; nextBubble=idle+7+Math.random()*5;
+      fx('yawn');
+    } else if(idle>=nextBubble && breathAt>=0) {
+      bubbleAt=time; nextBubble=idle+9+Math.random()*6;
+      fx('bubble');
+    }
+  }
   function fallbackFish(c,ink) {
     const accent=ink?'#486063':'#33487a';
     c.lineWidth=7;c.strokeStyle=ink?'#425859':'#e2a346';
@@ -109,12 +154,38 @@
     c.fillStyle=accent;c.beginPath();c.ellipse(15,-34,14,6,0,0,Math.PI*2);c.fill();
   }
   function fish(c,x,y,width,facing=1,ink=0,yaw=null) {
+    const sleep=Math.sin(Math.PI*Math.min(1,(time-breathAt)/1.56));
+    const swimming=api.held('left')||api.held('right')||api.held('up')||api.held('down');
+    const wave=time*(swimming?9:4.2);
+    const swim=reduced.matches ? 0 : Math.sin(wave)*(swimming?1:.4);
+    if(c===ctx){
+      ring={x:x-width*.28*facing*Math.cos(yaw||0),y};
+      lastPose=[x,y,width,facing,1,yaw];
+    }
     c.save();c.translate(x,y);c.scale(facing,1);
+    if(!reduced.matches) {
+      c.translate(0,width*(swim*.023-sleep*.065));
+      c.rotate(.055*swim-.16*sleep);
+      const t=time-Math.max(bubbleAt,breathAt+.78);
+      if(t>=0&&t<1.35){
+        c.save();c.strokeStyle=ink?'#47656a':'#f5fffb';c.lineWidth=width*.011;
+        const opacity=c.globalAlpha;
+        for(let i=0;i<3;i++){
+          const p=(t-i*.14)/1.04;
+          if(p<0||p>=1)continue;
+          c.globalAlpha=opacity*Math.sin(Math.PI*p)*.88;
+          c.beginPath();c.arc(width*(.42+Math.sin(5*p+i)*.068),width*(-.08-p*.61),width*(.025+p*.024),0,Math.PI*2);c.stroke();
+        }
+        c.restore();
+      }
+    }
     c.shadowColor=ink?'#24424950':'#30192766';c.shadowOffsetY=6;c.shadowBlur=10;
     if (renderFish) {
       const flip= (time-knockTime)/.42;
       const strike = flip>=0 && flip<1 ? Math.sin(Math.PI*flip) : 0;
-      renderFish(yaw ?? (.045*Math.sin(3*time)+Math.PI*strike),.5*Math.sin(time*8)-strike*.48,ink,saved.petals);
+      const blink=Math.max(Math.min(1,sleep*2),Math.max(0,1-Math.abs(time%4.35-2.1)*9));
+      const angle=(yaw ?? (.065*Math.sin(3*time)+Math.PI*strike))+.42*sleep;
+      renderFish(angle,(.53*(1-sleep)+.2)*Math.sin(wave)-strike*.48+.7*sleep,ink,saved.petals,blink,sleep,swim);
       c.drawImage(fishCanvas,-width/2,-width/3,width,width*2/3);
     } else { c.scale(width/150,width/150);fallbackFish(c,ink) }
     c.restore();
@@ -131,31 +202,64 @@
     win() {afterWin=true}
   };
   function clearInput(){
-    held.clear();edges.clear();api.pointer=null;
+    active();held.clear();edges.clear();api.pointer=null;
     document.querySelectorAll('.pressed').forEach(btn=>btn.classList.remove('pressed'));
   }
   function scene(next) {
     mode=next;clearInput();
     $('restore').hidden=true;$('tools').hidden=false;
-    for(const id of ['home','hud','paper']) $(id).hidden=next!==id;
+    for(const id of ['home','hud','paper','dialogue']) $(id).hidden=next!==id;
+    $('skipInk').hidden=next!=='ink';
+    $('centerView').hidden=index!==1;
+    world.classList.toggle('orbit',next==='hud'&&index===1);
     $('stop').hidden=next!=='hud';
-    root.classList.toggle('pure',next==='seal' || (next==='paper' && story<4));
-    root.classList.toggle('mixed',next==='hud' && index===2);
+    root.classList.toggle('pure',next==='ink'||next==='seal' || (next==='paper' && story<4));
+    root.classList.toggle('mixed',['hud','dialogue'].includes(next) && index===2);
     document.activeElement?.blur();
   }
   function home() {
-    stage=null;scene('home');
+    stage=null;print=null;scene('home');
     $('begin').textContent=saved.checkpoint===4 ? '守住回声' : saved.checkpoint ? '继续寻声' : (saved.kept?'重入旧馆':'唤醒叩叩');
     $('progress').textContent=petals()+' / 4';
   }
-  function play(n) {
-    index=n;afterWin=false;knockTime=-10;
+  let line=0,lineTime=0;
+  function say(n) {
+    line=n;lineTime=time;
+    const [speaker,speech]=lines[index][line];
+    $('speaker').textContent=speaker;
+    $('speech').textContent='';
+    $('spoken').textContent=speaker+'，'+speech;
+    $('cue').textContent=(n+1)+' / '+lines[index].length+'　'+(n===lines[index].length-1?'入画':'继续');
+    writeLine();
+  }
+  function writeLine() {
+    const speech=lines[index][line][1];
+    const count=reduced.matches ? speech.length : Math.floor((time-lineTime)*22)+1;
+    if($('speech').textContent.length!==Math.min(count,speech.length)) $('speech').textContent=speech.slice(0,count);
+  }
+  function startStage() {
+    scene('hud');
+    stage.step(0);
+  }
+  function advanceLine() {
+    if (mode!=='dialogue')return;
+    if ($('speech').textContent!==lines[index][line][1]) {lineTime=time-10;writeLine()}
+    else if (line+1<lines[index].length)say(line+1);
+    else startStage();
+  }
+  $('dialogue').onclick=e=>{if(e.target.closest('#skipTalk'))startStage();else advanceLine()};
+  function play(n,withTalk=true) {
+    index=n;afterWin=false;knockTime=-10;print=null;
     saved.checkpoint=n+1;saved.petals|=1;persist();
     $('level').textContent=titles[n];$('keys').textContent=controls[n]+'　　Esc 暂停';
     $('vertical').hidden=n===0;
     $('pad').querySelector('[data-action=jump]').textContent=n===1?'腾':'跃';
     stage = [window.makeLattice,window.makeTenon,window.makeThreshold][index](api);
-    scene('hud');
+    if (!withTalk) {startStage();return}
+    scene('dialogue');
+    $('sceneName').textContent=titles[index]+'　·　璧山大圆祥博物馆';
+    $('goal').textContent=goals[index];
+    say(0);
   }
   let paperStart=0;
   function page(n) {
@@ -173,6 +277,7 @@
     $('reward').hidden=n===0||n>=4;
     if (!$('reward').hidden)$('reward').textContent='拾得「'+['碗','窗','梁','门'][n]+'」　　花笺  '+petals()+' / 4';
     $('viewArt').hidden=n===0||n>=4;
+    $('replayInk').hidden=!print||n!==index+1;
     $('poem').textContent=poem;$('forward').textContent=action;
     paintPage();
   }
@@ -242,32 +347,26 @@
     else page(0);
   };
 
-  // A low-resolution arrival field lets the ink follow wet, feathery edges.
-  const layer=document.createElement('canvas'), mask=document.createElement('canvas');
-  layer.width=W;layer.height=H;mask.width=400;mask.height=225;
-  const wash=layer.getContext('2d'), wet=mask.getContext('2d');
-  const alpha=wet.createImageData(400,225), field=new Float32Array(400*225);
-  let wetTime=0;
+  let wetTime=0, print=null;
+  function replay() {
+    scene('ink');wetTime=time;
+    print.paint(ctx,0);
+  }
   function finish() {
-    stage=null;afterWin=false;scene('ink');wetTime=time;
+    stage=null;afterWin=false;
     saved.petals|=1<<(index+1);saved.checkpoint=index+2;persist();
-    const ox=[352,197,215][index],oy=[126,75,124][index];
-    for(let y=0,i=0;y<225;y++)for(let x=0;x<400;x++,i++){
-      const r=Math.hypot(x-ox,y-oy);
-      const irregular=12*Math.sin(x/11+Math.sin(y/21))+6*Math.cos(y/6+x/9)+7*(Math.random()-.5);
-      field[i]=r+Math.min(1,r/29)*irregular;
-    }
+    print=window.createInkPrint(world,art[inkScenes[index+1]],ring,c=>fish(c,...lastPose));
     fx('open');
+    if(reduced.matches)page(index+1);
+    else replay();
   }
   function spread() {
-    const p=(time-wetTime)/1.42;
-    if (p>=1 || reduced.matches) {page(index+1);return}
-    for(let i=0;i<field.length;i++)alpha.data[i*4+3]=(p*438-field[i])*20;
-    wet.putImageData(alpha,0,0);
-    wash.globalCompositeOperation='copy';wash.drawImage(mask,0,0,W,H);
-    wash.globalCompositeOperation='source-in';wash.drawImage(art[inkScenes[index+1]],0,0,W,H);
-    ctx.drawImage(layer,0,0);
+    const elapsed=time-wetTime;
+    if (elapsed>=print.duration)page(index+1);
+    else print.paint(ctx,elapsed);
   }
+  $('replayInk').onclick=replay;
+  $('skipInk').onclick=()=>page(index+1);
 
   // The album records what the player has actually seen, even on chapter replay.
   const modal=$('modal'),content=$('content');
@@ -305,7 +404,8 @@
     node(content,'p',clues[index]);
     const bar=node(content,'div',null,'options');
     option(bar,'继续游玩',closeModal);
-    option(bar,'本章重来',exitTo(()=>play(index)));
+    option(bar,'本章重来',exitTo(()=>play(index,false)));
+    option(bar,'重看对白',exitTo(()=>play(index)));
     option(bar,'回到馆门',exitTo(home));
   }
   function chapters() {
@@ -346,9 +446,10 @@
 
   const keys={
     ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',
-    KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down',Space:'jump',KeyE:'act',Enter:'act'
+    KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down',Space:'jump',KeyE:'act',Enter:'act',KeyC:'resetView'
   };
   function press(code,action){
+    active();
     if (!api.held(action))edges.add(action);
     held.set(code,action);
     if (action==='act')knockTime=time;
@@ -365,8 +466,14 @@
       return;
     }
     if(k==='KeyF' && !event.repeat){$('expand').click();return}
-    if(k==='Escape' && !event.repeat){if(mode==='hud')pause();else if(mode==='paper')home();return}
-    if(mode==='hud' && k==='KeyR' && !event.repeat){play(index);return}
+    if(k==='Escape' && !event.repeat){
+      if(mode==='hud')pause();
+      else if(mode==='paper')home();
+      else if(mode==='ink')page(index+1);
+      else if(mode==='dialogue')startStage();
+      return;
+    }
+    if(mode==='hud' && k==='KeyR' && !event.repeat){play(index,false);return}
     if(!keys[k])return;
     if (event.target.tagName==='BUTTON' && event.target.matches(':focus-visible') &&
         (k==='Enter'||k==='Space') && mode!=='hud')return;
@@ -376,6 +483,8 @@
     if(mode==='hud')press(k,keys[k]);
     else if (keys[k]==='act'||keys[k]==='jump') {
       if (mode==='home')$('begin').click();
+      else if(mode==='dialogue')advanceLine();
+      else if(mode==='ink'&&time-wetTime>.35)page(index+1);
       else if(mode==='paper')$('forward').click();
     }
   });
@@ -393,16 +502,28 @@
       held.delete(e.pointerId);button.classList.remove('pressed');
     };
   }
-  function point(e){
+  let dragId=0;
+  function point(e,start=false){
     const box=world.getBoundingClientRect();
-    api.pointer={x:(e.clientX-box.left)*W/box.width,y:(e.clientY-box.top)*H/box.height};
+    const x=(e.clientX-box.left)*W/box.width, y=(e.clientY-box.top)*H/box.height;
+    const first=start?{id:++dragId,startX:x,startY:y,device:e.pointerId}:api.pointer;
+    api.pointer={...first,x,y};
   }
   world.onpointerdown=e=>{
-    if (mode!=='hud'||index!==2)return;
-    world.setPointerCapture(e.pointerId);point(e);
+    if (mode!=='hud'||!modal.hidden||index===0||e.button!==0||api.pointer)return;
+    active();world.setPointerCapture(e.pointerId);point(e,true);
   };
-  world.onpointermove=e=>{if(world.hasPointerCapture(e.pointerId))point(e)};
-  world.onlostpointercapture=world.onpointerup=world.onpointercancel=()=>{api.pointer=null};
+  world.onpointermove=e=>{if(api.pointer?.device===e.pointerId)point(e)};
+  world.onlostpointercapture=world.onpointerup=world.onpointercancel=e=>{
+    if(api.pointer?.device===e.pointerId){
+      if(e.type==='pointerup' && index===1){
+        point(e);
+        stage.orbit(0);
+      }
+      api.pointer=null;
+    }
+  };
+  $('centerView').onclick=()=>{active();edges.add('resetView');$('centerView').blur()};
 
   const sparks=Array.from({length:57},(_,i)=>[i*953%1460,i*139%860,.52+i%6*.21,i%8]);
   function dust() {
@@ -422,10 +543,16 @@
       time+=delta;
       if (mode==='home') {
         ctx.drawImage(art.start,0,0,W,H);dust();
-      } else if(mode==='hud'){
-        const count=Math.max(1,Math.ceil(delta/.032));
-        for(let n=0;n<count&&!afterWin;n++) {stage.step(delta/count);edges.clear()}
-        ctx.drawImage(art[scenery[index]],0,0,W,H);
+      } else if(mode==='hud'||mode==='dialogue'){
+        if (mode==='hud'){
+          const count=Math.max(1,Math.ceil(delta/.032));
+          for(let n=0;n<count&&!afterWin;n++) {stage.step(delta/count);edges.clear()}
+          rest(delta);
+        } else writeLine();
+        if(index===1) {
+          const {turn,pitch}=stage.debug();
+          ctx.drawImage(art.hall,-48-40*Math.sin(turn),-30+34*(pitch-.596),W+96,H+60);
+        } else ctx.drawImage(art[scenery[index]],0,0,W,H);
         if(index!==2)dust();
         ctx.save();stage.draw(ctx);ctx.restore();
         if(afterWin)finish();
@@ -437,7 +564,8 @@
   }
   // A read-only snapshot is also handy when playtesting on a touch device.
   window.gameSnapshot=()=>({mode,index,story,petals:petals(),kept:saved.kept,paused:!modal.hidden,
-    stage:stage?.debug?.(),time,webgl:Boolean(renderFish)});
+    stage:stage?.debug?.(),time,webgl:Boolean(renderFish),idle,lastEffect,muted:saved.muted,
+    line:mode==='dialogue'?line:null,inkTime:mode==='ink'?time-wetTime:null});
   loaded.then(()=>{
     $('home').querySelectorAll('button').forEach(btn=>btn.disabled=false);
     volumeIcon();home();requestAnimationFrame(frame);

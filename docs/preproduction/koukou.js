@@ -6,7 +6,7 @@ window.createKoukou = function createKoukou(canvas) {
   const vertex = `
     attribute vec3 position, normal, flex;
     attribute float surface;
-    uniform float yaw, flap;
+    uniform float yaw, flap, blink, swim;
     varying vec3 n, p;
     varying float material;
     void main() {
@@ -16,14 +16,22 @@ window.createKoukou = function createKoukou(canvas) {
       p = position;
       material = surface;
       n = rotation * normal;
-      vec3 v = rotation * (position + flap * flex);
+      vec3 pose = position + flap * flex;
+      if (surface > 3.5) pose.y = mix(pose.y,6.,blink*.92);
+      // The copper ring follows the body, the looser silk ends lag behind.
+      float tail = smoothstep(1.,115.,-position.x);
+      pose.z += tail * swim * 13.;
+      if (surface > 2.5 && surface < 3.5) {
+        pose.y += smoothstep(16.,68.,-position.y) * swim * 9.;
+      }
+      vec3 v = rotation * pose;
       gl_Position = vec4(v.x/139., v.y/92.67, -v.z/200., 1.);
     }`;
   const fragment = `
     precision highp float;
     varying vec3 n, p;
     varying float material;
-    uniform float ink;
+    uniform float ink, yawn;
     uniform vec4 petals;
     float mark(float d) { return 1.-smoothstep(-.65,.65,d); }
     float petal(vec2 q) { return length((q-vec2(7.,0.))*vec2(1.,2.1))-5.4; }
@@ -59,7 +67,8 @@ window.createKoukou = function createKoukou(canvas) {
           float cheek = 1.-smoothstep(.05,1.,length((face-vec2(36.,-12.))/vec2(13.,10.)));
           base = mix(base, vec3(1.,.54,.43), .65*cheek*(1.-ink));
           float smile = abs(face.y+8.-.05*face.x*face.x);
-          base = mix(base,black,mark(max(smile-1.2,face.x-8.)));
+          float mouth = length((face-vec2(0.,-8.))*vec2(1.,.74))-6.;
+          base = mix(base,black,mark(mix(max(smile-1.2,face.x-8.),mouth,yawn)));
           base = mix(base,red,mark(max(face.x-5.5,abs(face.y-32.)-5.)));
         }
         base = mix(base,black,ink*edge);
@@ -180,14 +189,18 @@ window.createKoukou = function createKoukou(canvas) {
   }
   const [angle, swing, wash] = ['yaw','flap','ink'].map(n => gl.getUniformLocation(program,n));
   const petals = gl.getUniformLocation(program,'petals');
+  const [eyes,breath,tail]=['blink','yawn','swim'].map(n=>gl.getUniformLocation(program,n));
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0,0,0,0);
-  return function render(yaw = 0, flap = 0, ink = 0, collected = 15) {
+  return function render(yaw = 0, flap = 0, ink = 0, collected = 15, blink = 0, yawn = 0, swim = 0) {
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(angle,yaw);
     gl.uniform1f(swing,flap);
     gl.uniform1f(wash,ink);
+    gl.uniform1f(eyes,blink);
+    gl.uniform1f(breath,yawn);
+    gl.uniform1f(tail,swim);
     gl.uniform4f(petals,collected&1,(collected>>1)&1,(collected>>2)&1,(collected>>3)&1);
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
   };

@@ -11,7 +11,9 @@ window.makeThreshold = function makeThreshold(api) {
   ];
   // Four ink marks on the door in 1600 × 900 canvas coordinates.
   const jamb = 476, marks = [650, 677, 703, 731];
+  const targetSplit = 1090, alignTolerance = 48, flowerY = 245;
   let t = 0, phase = 0, split = 278, x = 121, foot = 700, speed = 0, vy = 0, face = 1;
+  let aim = split, bloom = 0;
   let on = 0, safe = 0, coyote = 0, jump = 0, kick = 0, pulse = 0, error = 0;
   let rank = 0, loopY = marks[0], repeat = 0, ending = 0, bump = 0, lastHint = '';
   let won = false, pointerWasDown = false;
@@ -25,11 +27,16 @@ window.makeThreshold = function makeThreshold(api) {
     const [a, b] = bounds(id);
     return b-a > 6 && x >= a-9 && x <= b+9;
   }
+  function aligned() { return phase===1 && split===targetSplit }
   function reveal(n) {
     // A standing character pins the edge. Airborne movement frees it again.
     const lo = on >= 0 && ledges[on][3] ? max(266, min(ledges[on][1], x+10)) : 266;
     const hi = on >= 0 && !ledges[on][3] ? min(1300, max(ledges[on][0], x-10)) : 1300;
-    split = clamp(n, lo, hi);
+    // Keep the raw drag / key position independent of the magnet. Holding a
+    // key still sweeps through the flower instead of sticking there forever.
+    aim = clamp(n,lo,hi);
+    const near = phase===1 && abs(aim-targetSplit)<=alignTolerance;
+    split = near && lo<=targetSplit && targetSplit<=hi ? targetSplit : aim;
   }
   function recover() {
     on = safe;
@@ -40,11 +47,11 @@ window.makeThreshold = function makeThreshold(api) {
     speed = vy = jump = 0;
     face = phase < 2 ? 1 : -1;
     bump = .35;
-    api.fx('land');
+    api.fx('fall');
   }
   function canAct() {
     if (phase === 0) return on===1 && split>510;
-    if (phase === 1) return on===4;
+    if (phase === 1) return on===4 && aligned();
     if (phase === 2) return on===6 && split<839;
     return true;
   }
@@ -58,9 +65,14 @@ window.makeThreshold = function makeThreshold(api) {
       return on===1 ? '叩一下，记住最矮的那道刻痕' : '跳上门框下的墨影，找找谁来过';
     }
     if (phase===1) {
-      if (on===4) return '叩响花窗，解开外婆留的绳结';
-      if (split<1080 && x<split+30) return '向右铺开墨影，搭出通往花窗的路';
-      return '沿墨影跳到右上方，去取那根绳子';
+      if (on===4) {
+        if (aligned()) return '四瓣合拢了，叩一下解开绳结';
+        if (error>0) return split>targetSplit ? '差半朵花，把墨线往左收些' : '差半朵花，把墨线往右推些';
+        return '移动墨线，把两半窗花拼成一朵';
+      }
+      if (split<targetSplit && x<split+30) return '向右铺开墨影，搭出通往绳结的路';
+      if (aligned()) return '四瓣合拢了，跳上右边的木梁取绳';
+      return '沿墨影跳到右上方，看看绳上的花';
     }
     if (split>=839) return '往左收起水墨，露出门环下的木梁';
     if (on===6) return '轻叩门环，放下绳圈';
@@ -132,7 +144,13 @@ window.makeThreshold = function makeThreshold(api) {
       } else if (api.hit('act') && kick<=0) act();
     } else {
       const wasInk = x<split;
-      reveal(ptr ? ptr.x : split - vertical*764*dt);
+      const wasAligned = aligned();
+      reveal(ptr ? ptr.x : aim - vertical*(wasAligned ? 260 : 764)*dt);
+      if (!wasAligned && aligned() && bloom<=0) {
+        bloom = .74;
+        api.fx('land');
+      }
+      bloom = max(0,bloom-dt);
       const dir = Number(!!api.held('right')) - Number(!!api.held('left'));
       if (dir) face = dir;
       const accel = (on>=0 ? 3200 : 2240)*dt;
@@ -310,6 +328,91 @@ window.makeThreshold = function makeThreshold(api) {
     for(let j=-1;j<=1;j++) ring(c,sway+j*7,y-23,6,'#f0873c',4);
     c.restore();
   }
+  // The porcelain pattern from the first room returns here. Its left half
+  // stays on the door, its wooden twin travels with the cord on the seam.
+  // When the ink has not reached it yet a tracing remains on the wood.
+  function flower(c,ink) {
+    const joined = aligned();
+    if (!ink) {
+      c.save();
+      // Lift the cord over the carved guardian when the seam is far left.
+      const lift = clamp((1040-split)/185,0,1);
+      c.beginPath();c.moveTo(split+47,flowerY);
+      c.bezierCurveTo(split+133,flowerY+23-235*lift+sin(t*2)*5,1360-230*lift,151-73*lift,1446,205);
+      c.strokeStyle='#62202a';c.lineWidth=9;c.stroke();
+      c.strokeStyle=joined?'#ffe6a0':'#e46c31';c.lineWidth=5;c.stroke();
+      c.strokeStyle='#ffdb95';c.lineWidth=2;c.setLineDash([4,11]);c.lineDashOffset=-30*t;c.stroke();
+      c.restore();
+    }
+    function half(cx,side,tracing=false) {
+      const border = ink?'#20393c':'#6a2820', light = ink?'#f6ffff':'#ffe4a1';
+      c.save();c.translate(cx,flowerY);c.scale(side,1);
+      if (tracing) {
+        c.globalAlpha=.86;
+        c.setLineDash([7,5]);
+      }
+      c.beginPath();c.moveTo(0,-50);
+      c.bezierCurveTo(18,-50,24,-35,23,-23);
+      c.bezierCurveTo(59,-24,59,24,23,23);
+      c.bezierCurveTo(24,35,18,50,0,50);
+      if (!tracing) {
+        c.fillStyle=light;c.fill();
+        c.strokeStyle=light;c.lineWidth=13;c.stroke();
+      } else {
+        c.fillStyle='#571f257d';c.fill();
+      }
+      c.strokeStyle=border;c.lineWidth=tracing?8:7;c.stroke();
+      c.strokeStyle=tracing?light:ink?'#8fa8aa':'#edaa64';c.lineWidth=tracing?5:3;c.stroke();
+      // Three cut petals share one join. The two axial petals complete
+      // across the split only when the rosette is locked together.
+      c.fillStyle=tracing?light:border;
+      c.beginPath();c.moveTo(0,-34);
+      c.bezierCurveTo(11,-21,10,-15,0,0);
+      c.bezierCurveTo(10,15,11,21,0,34);
+      c.lineTo(0,0);c.quadraticCurveTo(18,-16,35,0);
+      c.quadraticCurveTo(18,16,0,0);c.fill();
+      c.restore();
+    }
+    if (ink) half(targetSplit,-1);
+    else {
+      if (split<targetSplit) half(targetSplit,-1,true);
+      half(split,1);
+    }
+    if (!joined) return;
+    c.save();
+    const tint = ink?'#486b70':'#ffdc8e';
+    c.globalAlpha=.6+.18*sin(t*4);
+    ring(c,targetSplit,flowerY,64+3*sin(t*4),tint,2);
+    if (bloom>0) {
+      const p = 1-bloom/.74;
+      c.globalAlpha=1-p;
+      ring(c,targetSplit,flowerY,54+66*p,tint,4);
+      c.translate(targetSplit,flowerY);c.fillStyle=tint;
+      for (let i=0;i<12;i++) {
+        c.rotate(PI/6);c.beginPath();
+        c.ellipse(54+96*p,0,8,2,0,0,2*PI);c.fill();
+      }
+    }
+    c.restore();
+  }
+  // Both layers share the same breeze. A leaf crossing the seam changes
+  // pigment at the cut, just like the player and the two door knockers.
+  function breeze(c,ink) {
+    c.save();
+    for (let i=0;i<18;i++) {
+      const p=(t*(.041+.008*(i%4))+i*.618)%1;
+      const px=(i*617+245*p+104*sin(9*p+i))%1670;
+      const py=p*900+28*cos(i+11*p);
+      c.save();c.translate(px,py);c.rotate(-.64+sin(i*3+10*p));
+      c.globalAlpha=sin(PI*p)*(.32+.11*(i%3));
+      c.fillStyle=ink?'#264247':i%2?'#ffcf8b':'#ff8848';
+      c.scale(.64+.18*(i%4),.42+.61*abs(cos(i+13*p)));
+      c.beginPath();c.moveTo(-18,2);c.quadraticCurveTo(-6,-6,16,0);
+      c.quadraticCurveTo(1,7,-18,2);c.fill();
+      c.restore();
+    }
+    c.restore();
+  }
   function draw(c) {
     c.save();
     c.beginPath();c.rect(0,0,split,900);c.clip();
@@ -322,6 +425,7 @@ window.makeThreshold = function makeThreshold(api) {
       else c.rect(split,0,1600-split,900);
       c.clip();
       c.lineCap='round';
+      breeze(c,ink);
       for (const [a,b,y,shadow,unlock] of ledges) {
         if (phase<unlock || shadow!==ink) continue;
         if (phase>=3 && y!==777 && y!==766) continue;
@@ -329,10 +433,11 @@ window.makeThreshold = function makeThreshold(api) {
         else woodStep(c,a,b,y);
       }
       if (!ink) {
-        if (phase===1) { cord(c);beacon(c,1400+8*sin(t*2),331,false) }
+        if (phase===1) { cord(c);if (aligned()) beacon(c,1400+8*sin(t*2),331,false) }
         if (phase===2) beacon(c,860,648,false);
         if (phase>=3) cord(c);
       }
+      if (phase===1) flower(c,ink);
       if (phase>=3) {
         c.save();
         c.strokeStyle=ink ? '#355357' : '#ffdc8f';c.lineWidth=3;c.setLineDash([9,10]);
@@ -361,11 +466,23 @@ window.makeThreshold = function makeThreshold(api) {
         c.restore();
       }
       if (ending>=1) {
+        const response = ending-1;
         const glow = c.createLinearGradient(746,0,855,0);
         glow.addColorStop(0,ink?'#e5f7f500':'#fff7cb00');
         glow.addColorStop(.5,ink?'#f7fffede':'#fffcdbde');
         glow.addColorStop(1,ink?'#e5f7f500':'#fff29d00');
-        c.save();c.globalAlpha=min(1,(ending-1)*4);c.fillStyle=glow;c.fillRect(746,161,109,666);c.restore();
+        c.save();c.globalAlpha=min(1,response*4);c.fillStyle=glow;c.fillRect(746,161,109,666);
+        // The answer breaks into four pairs of drifting petals at the door.
+        for (let j=0;j<4;j++) {
+          const p=clamp((response-.11*j)/1.53,0,1);
+          const dx=96+64*j;
+          c.save();c.translate(800+(ink?-1:1)*(20+dx*p),500-205*sin(2.7*p)+50*p+18*j);
+          c.rotate((ink?-1:1)*(j+3.8*p));c.globalAlpha=.93*sin(PI*p);
+          c.fillStyle=ink?'#37595e':'#fff0b3';
+          c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-12,-14,0,-25);c.quadraticCurveTo(12,-14,0,0);c.fill();
+          c.restore();
+        }
+        c.restore();
       }
       c.restore();
     }
@@ -391,5 +508,6 @@ window.makeThreshold = function makeThreshold(api) {
     }
   }
   hint();
-  return { step, draw, debug:()=>({phase,split,x,foot,on,safe,rank,loopY,won,objective:guide()}) };
+  return { step, draw, debug:()=>({phase,split,x,foot,on,safe,rank,loopY,won,
+    aligned:aligned(),targetSplit,alignTolerance,objective:guide()}) };
 };

@@ -1,20 +1,23 @@
-// 花窗借影 · A single window teaches a quarter turn. In the next bay
-// the left spindle drives both shutters, the right spindle drives one.
+// 花窗借影 · Read the notch on each frame. In the second bay the
+// left spindle drives both flowers, the right spindle drives one.
 window.makeLattice = function makeLattice(api) {
   'use strict';
   const { PI, sin, cos, abs, min, max } = Math;
   const clamp = (v, a, b) => max(a, min(v, b));
   const smooth = t => t*t*(3-2*t);
+  // Window data: x, starting quarter-turn, direction of the fixed recess.
   const rooms = [
     { sill: 559, start: 665, edge: 359, landing: 505, gap: 786, end: 1345,
-      shutters: [[644, 3]], exit: 1465 },
+      shutters: [[644, 3, 0]], exit: 1465 },
     { sill: 533, start: 651, edge: 316, landing: 467, gap: 895, end: 1375,
-      shutters: [[563, 2], [797, 1]], exit: 1484 },
+      shutters: [[563, 3, 1], [797, 3, 3]], exit: 1484 },
   ];
   const walk = 457;
   const shadowHeight = [0, -103, 88, 176];
+  const offset = (s, phase) => shadowHeight[(phase-s.target+4)%4];
+  const gentle = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   let room, plan, ledges, shutters, fish, focus, checkpoint, solved, complete;
-  let elapsed = 0, turn = 0, crossing = 0, welcome = 0, sparkles = [];
+  let elapsed = 0, turn = 0, crossing = 0, welcome = 0, sparkles = [], lastTurn = 0;
   let jumpInput = 0, grace = 0, action = 0, miss = 0, flash = 0, queued = -1, lastHint = '';
 
   function spawn(n) {
@@ -35,13 +38,14 @@ window.makeLattice = function makeLattice(api) {
       { left: end, right: 1655, y: sill },
       { left: gap, right: end, y: sill },
     ];
-    shutters = plan.shutters.map(([x, phase]) => ({
-      x, phase, old: phase, y: sill-(index ? 208 : 227),
+    shutters = plan.shutters.map(([x, phase, target]) => ({
+      x, phase, old: phase, target, y: sill-(index ? 208 : 227),
     }));
     solved = complete = false;
     focus = -1;
     queued = -1;
     turn = crossing = action = miss = flash = 0;
+    lastTurn = elapsed;
     welcome = index ? .42 : 0;
     sparkles = [];
     spawn(0);
@@ -53,10 +57,11 @@ window.makeLattice = function makeLattice(api) {
     if (crossing || complete) msg = room ? '两窗相合，花影落进了青花纹里' : '再往里，还有一对相连的花窗';
     else if (solved) msg = '花影成桥，沿着亮边去接住窗印';
     else if (!checkpoint) msg = '向右跃上撑拱，靠近花窗';
-    else if (!room) msg = '叩一下花窗，把花影升到脚边';
-    else if (shutters[0].phase === 0) msg = '左边齐了，去叩右窗接上另一半';
-    else if (focus === 1) msg = '右窗只转右影，先叩左窗对齐左影';
-    else msg = '左窗带动两片影，把亮瓣转到最上方';
+    else if (!room) msg = '叩一下，让亮瓣对准上方的金槽';
+    else if (shutters[0].phase === shutters[0].target) msg = '左影已齐，右窗能单独转动';
+    else if (elapsed - lastTurn > 7) msg = '金槽在窗框内侧，试试让亮瓣相对';
+    else if (focus === 1) msg = '右窗只转一扇，左窗会牵动两扇';
+    else msg = '左窗牵动两扇，找找金槽在哪一边';
     if (msg !== lastHint) {
       api.hint(msg, room + Number(!!crossing || complete), 2);
       lastHint = msg;
@@ -74,6 +79,7 @@ window.makeLattice = function makeLattice(api) {
   function knock() {
     if (solved || turn > 0 || focus < 0) return;
     turn = action = .31;
+    lastTurn = elapsed;
     const active = shutters[focus];
     fish.face = fish.x < active.x ? -1 : 1;
     for (let i = 0; i < shutters.length; i++) {
@@ -81,7 +87,7 @@ window.makeLattice = function makeLattice(api) {
       s.old = s.phase;
       if (i >= focus) s.phase = (s.phase+1)%4;
     }
-    solved = shutters.every(s => s.phase === 0);
+    solved = shutters.every(s => s.phase === s.target);
     burst(active.x, active.y+83, 16);
     api.fx('knock');
   }
@@ -158,7 +164,7 @@ window.makeLattice = function makeLattice(api) {
     }
     if (f.y > 935) {
       miss = .17;
-      api.fx('wrong');
+      api.fx('fall');
       return;
     }
     focus = -1;
@@ -365,6 +371,14 @@ window.makeLattice = function makeLattice(api) {
       c.strokeStyle='#ff9955'; c.lineWidth=1.3; c.stroke();
       disc(c,x,y,8,'#f97632');
       disc(c,x,y,5,'#b42821');
+      if (turn && shutters[0].old !== shutters[0].phase) {
+        // Follow the cord when a strike travels from left to right.
+        const p = 1-turn/.31, q = 1-p;
+        const u = q*q*q*knot + 3*q*q*p*(knot+132) + 3*q*p*p*(x-174) + p*p*p*x;
+        const v = y + 3*q*p*(12*p-41*q);
+        glow(c,u,v,52,.95);
+        disc(c,u,v,6,'#fffbce');
+      }
     }
     const t = elapsed*2.8;
     let u = knot, v = y, w = 7;
@@ -404,11 +418,20 @@ window.makeLattice = function makeLattice(api) {
     glow(c,0,-77,40,.9);
     path(c,'M0 -92 Q23 -77 0 -55 Q-23 -77 0 -92','#fffad3','#eb8932',2);
     c.restore();
-    poly(c,'#ffdc7e',-13,-115,0,-126,13,-115,0,-94);
-    if (s.phase === 0 && !turn) {
-      glow(c,0,-105,56,.85);
+    c.save();
+    c.rotate(s.target*PI/2);
+    if (s.phase === s.target && (!turn || s.old === s.phase)) {
+      glow(c,0,-105,56,.9);
       stamp(c,0,-106,.28);
+    } else {
+      // The dark hollow matches the tip of the bright rotating petal.
+      const pulse = gentle ? .5 : .5+.5*sin(elapsed*4);
+      glow(c,0,-106,43+12*pulse,.54);
+      path(c,'M0 -87 Q-30 -112 0 -126 Q30 -112 0 -87Z','#592528','#ffdc76',5);
+      path(c,'M0 -87 Q-30 -112 0 -126',null,'#fff9bc',3);
+      disc(c,0,-107,3+2*pulse,'#ffdc76');
     }
+    c.restore();
     if (active) {
       c.translate(0,110+sin(elapsed*4)*3);
       disc(c,0,0,25,'#ffda89'); disc(c,0,0,22,'#64251d');
@@ -426,8 +449,8 @@ window.makeLattice = function makeLattice(api) {
     }
     shutters.forEach((s,i)=>{
       const x = gap+width*i;
-      const y = sill+shadowHeight[s.old]*(1-eased)+shadowHeight[s.phase]*eased;
-      const lit = s.phase === 0 && !turn;
+      const y = sill+offset(s,s.old)*(1-eased)+offset(s,s.phase)*eased;
+      const lit = s.phase === s.target && (!turn || s.old === s.phase);
       const beam = c.createLinearGradient(s.x,s.y,x+width/2,y);
       beam.addColorStop(0,'#ffe79503');
       beam.addColorStop(.82,lit ? '#ffdb7152' : '#ffd08a32');
@@ -435,7 +458,7 @@ window.makeLattice = function makeLattice(api) {
       poly(c,beam,s.x-64,s.y-30,s.x+49,s.y-75,x+width,y,x,y);
       c.save();
       c.translate(x,y);
-      c.globalAlpha = lit ? 1 : .51;
+      c.globalAlpha = lit ? (solved ? 1 : .8) : .48;
       const fade = c.createLinearGradient(0,0,0,102);
       fade.addColorStop(0,lit ? '#fff29c' : '#ffc071');
       fade.addColorStop(.24,'#ffbb5288'); fade.addColorStop(1,'#f4923100');
@@ -448,10 +471,57 @@ window.makeLattice = function makeLattice(api) {
         c.save(); c.translate(cx,30); c.scale(.34,.34);
         path(c,flower,'#f29a4b70','#ffec9e',5); c.restore();
       }
+      if (!solved) c.setLineDash(lit ? [17,6] : [5,12]);
       line(c,0,3,width,3,7,'#ffe180');
       line(c,0,0,width,0,3+flash*5,'#fffbd8');
       c.restore();
     });
+  }
+  // Loose petals follow the light from the carved peony to the window seal.
+  function driftingPetals(c) {
+    if (gentle) return;
+    c.save();
+    const a = shutters[0];
+    for (let i = 0; i < 15; i++) {
+      const p = (elapsed*(.081+.011*(i%4)) + i*.387)%1;
+      const angle = p*PI*4 + i*2.6;
+      const flight = i%3 === 0;
+      const x = flight ? a.x + p*(plan.exit-a.x) : 1540 - p*1620;
+      const y = flight ? a.y - 145*sin(p*PI)+117*p : 145+(i*127)%500+p*188;
+      const scale = flight ? .66 : .3 + (i%5)*.14;
+      c.save();
+      c.globalAlpha = min(1, 8*p, 8*(1-p))*(flight ? .97 : .66);
+      c.translate(x+16*sin(angle), y+22*cos(angle));
+      c.rotate(angle*.84);
+      c.scale(scale,scale*cos(angle*1.25));
+      path(c,'M-14 3 Q-12 -12 1 -7 L2 -4 Q9 -10 17 -1 Q6 10 -14 3', flight ? '#ffd680' : '#e96a39');
+      path(c,'M-14 3 Q-2 3 12 -3 Q4 6 -14 3','#fff1ab');
+      c.restore();
+    }
+    c.restore();
+  }
+  // A short red silk pendant catches the same breeze as the linking ribbon.
+  function pendant(c,x,phase) {
+    const wind = gentle ? 0 : sin(elapsed*2+phase);
+    c.save(); c.translate(x,0);
+    c.rotate(.04*wind);
+    line(c,0,-5,0,116,5,'#742127');
+    line(c,1,-5,1,116,1.6,'#f38338');
+    c.translate(0,120);
+    for (let i=0; i<4; i++) {
+      c.rotate(PI/2);
+      path(c,'M-7 -7 L-4 -22 L0 -27 L5 -22 L7 -7Z','#ae3522','#5e1b22',2);
+      path(c,'M-5 -7 L0 -23 L4 -7Z','#f57a37');
+    }
+    disc(c,0,0,11,'#702528');
+    disc(c,1,-1,8,'#ffac4b');
+    disc(c,2,-3,4,'#ffe59b');
+    c.translate(0,29); c.rotate(.09*wind);
+    path(c,'M-4 0 Q-10 40 -12 77 L-5 69 L-2 78 L2 52 L7 75 L13 74 Q5 52 5 0Z','#9b3024');
+    path(c,'M-4 2 L-9 69 L-2 37 L1 67 L2 14 L7 71 L5 2Z','#de4824');
+    line(c,-7,0,7,0,7,'#ffbb54');
+    line(c,3,5,5,39,2,'#ff9f44');
+    c.restore();
   }
   function draw(c) {
     const eased = smooth(1-turn/.31);
@@ -467,16 +537,24 @@ window.makeLattice = function makeLattice(api) {
     bridge(c,eased);
     shutters.forEach((s,i)=>lattice(c,s,i,eased));
     ribbon(c);
+    pendant(c,110,0);
+    pendant(c,1495,2.2);
     ledges.slice(0,3).forEach(ledge=>corbel(c,ledge));
+    driftingPetals(c);
     const tx = plan.exit, ty = plan.sill-89+sin(elapsed*2)*6;
+    const pickup = complete ? 1 : crossing ? smooth(1-crossing/.69) : 0;
+    const fishX = fish.x+(tx-fish.x)*pickup;
     c.save();
     c.globalAlpha = solved ? 1 : .48;
-    glow(c,tx,ty,123,.98);
-    stamp(c,tx,ty,.76+sin(elapsed*3)*.04);
+    glow(c,tx,ty,123+pickup*70,.98-.36*pickup);
+    if (pickup < 1) {
+      c.globalAlpha *= 1-pickup;
+      stamp(c,tx,ty,(.76+sin(elapsed*3)*.04)*(1-.6*pickup));
+    }
     c.restore();
     if (fish.floor >= 0) {
       c.fillStyle='#4420277d'; c.beginPath();
-      c.ellipse(fish.x,fish.y+1,45,5,0,0,PI*2); c.fill();
+      c.ellipse(fishX,fish.y+1,45-12*pickup,5,0,0,PI*2); c.fill();
     }
     for (const p of sparkles) {
       const a = p.life/p.max;
@@ -485,8 +563,10 @@ window.makeLattice = function makeLattice(api) {
     }
     c.globalAlpha=1;
     const spin = sin(action/.31*PI);
-    if (!miss) api.fish(c,fish.x-12*fish.face*spin,fish.y-47-3*sin(elapsed*4)-spin*41,150,fish.face);
-    if (crossing || welcome) {
+    if (!miss) api.fish(c,fishX-12*fish.face*spin,
+      fish.y-47-3*sin(elapsed*4)-spin*41-42*pickup,150,fish.face);
+    // Only the change of room fades to light. Keep the full final frame for the ink wash.
+    if ((crossing && !room) || welcome) {
       c.globalAlpha = welcome ? welcome/.42 : smooth(1-crossing/.69);
       c.fillStyle='#fff5d8'; c.fillRect(0,0,1600,900);
     }
@@ -495,6 +575,7 @@ window.makeLattice = function makeLattice(api) {
   enter(0);
   return { step, draw, debug: () => ({
     room: room+1, ...fish, focus, phases: shutters.map(s=>s.phase),
-    solved, turn, checkpoint, crossing, complete,
+    targetPhases: shutters.map(s=>s.target),
+    solved, turn, checkpoint, crossing, complete, miss,
   }) };
 };

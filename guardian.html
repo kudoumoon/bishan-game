@@ -10,6 +10,8 @@
   <script defer src="v2/lattice.js"></script>
   <script defer src="v2/tenon.js"></script>
   <script defer src="v2/threshold.js"></script>
+  <script defer src="v2/ink.js"></script>
+  <script defer src="v2/effects.js"></script>
   <script defer src="v2/game.js"></script>
 </head>
 <body>
@@ -38,16 +40,29 @@
       </div>
       <div class="credit">单人叙事解谜　·　AI 辅助创作</div>
     </div>
+    <div id="dialogue" class="screen" hidden>
+      <header id="sceneName"></header>
+      <button id="skipTalk">跳过对白</button>
+      <button id="talkNext">
+        <span id="speaker"></span>
+        <span id="speech"></span>
+        <span class="goal"><svg><use href="#rosette"/></svg><span id="goal"></span></span>
+        <span id="cue"></span>
+      </button>
+      <span class="sr" id="spoken" aria-live="polite"></span>
+    </div>
     <div id="hud" class="screen" hidden>
       <header><span id="level"></span><span id="objective"></span></header>
       <div id="hint" role="status"></div>
       <div id="keys"></div>
+      <button id="centerView" hidden>视角复位</button>
       <div id="pad">
         <div><button data-action="left" aria-label="左移">←</button><button data-action="right" aria-label="右移">→</button></div>
         <div id="vertical"><button data-action="up" aria-label="上">↑</button><button data-action="down" aria-label="下">↓</button></div>
         <div><button data-action="jump">跃</button><button data-action="act">叩</button></div>
       </div>
     </div>
+    <button id="skipInk" hidden>跳过晕染</button>
     <div id="paper" class="screen" hidden>
       <div class="page">
         <div class="eyebrow"><svg id="flower" viewBox="-30 -30 60 60" aria-hidden="true">
@@ -59,6 +74,7 @@
         <div id="reward"></div>
         <button class="painted" id="forward"></button>
         <button id="viewArt" hidden>赏画</button>
+        <button id="replayInk" hidden>重看晕染</button>
       </div>
     </div>
     <button id="restore" aria-label="返回结算" hidden>返回结算</button>

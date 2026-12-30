@@ -14,7 +14,9 @@
 
 ## 三幅通关画
 
-过关时，墨色从交互点铺开。结算页显示本章故事、新拾得的一瓣和已收集的数量。点「赏画」收起排版，再点画面即可回到结算。已获得的画可以在首页「四瓣花笺」里重看。
+[看三关动态演示与梁上环视](screens/ink-orbit.mp4) · [看对白框](screens/prologue.jpg) · [看原场景褪色后的中间帧](screens/wash.jpg)
+
+尾环一响，墨色从叩叩身边扩散，窗棂和榫梁保留玩家通关时的位置。前 2.28 秒里彩色渐退、木纹显出墨线，叩叩换成水墨材质。稍停一瞬，宣纸从远处回渗，4.8 秒时显出章末题字。点「重看晕染」重播本次过关的画面，点「赏画」收起排版。首页「四瓣花笺」保存章末画。
 
 | 关卡实机画面 | 水墨通关画面 |
 | --- | --- |
@@ -24,7 +26,7 @@
 
 **无字原画**　[一寸花影](art/bamboo.webp) · [一张小凳](art/river.webp) · [两声，一声](art/echo.webp)
 
-**机关细节**　[双窗联动](screens/twins.jpg) · [绳圈对齐](screens/cord.jpg) · [花瓣入环](screens/seal.jpg)
+**机关细节**　[双窗联动](screens/twins.jpg) · [环视榫梁](screens/orbit.jpg) · [两境合花](screens/match.jpg) · [绳圈对齐](screens/cord.jpg) · [花瓣入环](screens/seal.jpg)
 
 ## 门里还有谁
 

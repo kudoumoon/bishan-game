@@ -49,14 +49,16 @@ function lattice(fps) {
       run(.52, ['right']);
       check('花影未接通，走出窗台应落空', s => s.floor === -1);
       run(1.2);
-      check('从花窗存档点恢复', s => sounds.includes('wrong') && s.floor === 1 && s.focus === 0);
+      check('只在落水时播放一次音效并从存档点恢复', s => sounds.filter(x=>x==='fall').length===1 && s.floor === 1 && s.focus === 0);
     } else {
       knock();
-      check('左窗带动两片影子', s => s.phases.join() === '3,2');
+      check('双瓣向上未嵌进内侧金槽', s => !s.solved && s.phases.join() === '0,0');
       knock();
       run(.4, ['right']);
       run(.13);
-      check('换到右窗，左窗已对齐', s => s.focus === 1 && s.phases.join() === '0,3');
+      check('换到右窗，左窗已对齐', s => s.focus === 1 && s.phases.join() === '1,1');
+      knock();
+      check('转右窗不改变左窗', s => !s.solved && s.phases.join() === '1,2');
     }
     knock();
     check('花影成桥', s => s.solved && s.turn === 0);
@@ -68,12 +70,23 @@ function lattice(fps) {
 
 function tenon(fps) {
   const { run, knock, check, finish, sounds } = simulate(window.makeTenon, fps);
+  const drag={id:1,startX:200,startY:300,x:800,y:750};
+  run(.1, [], drag);
+  run(.5);
+  check('拖动半圈，松开后俯仰和朝向保留', s => s.manual && !s.dragging && Math.cos(s.turn-.29)<-.99 && s.pitch>1.2);
+  run(.1,['resetView']);
+  run(1);
+  check('复位回自动镜头', s => !s.manual && Math.abs(s.pitch-.596)<.01);
   knock(.4);
   check('未对准时木榫回弹', s => sounds.includes('wrong') && !s.locked && !s.drive);
   run(1.4, ['up', 'right']);
   knock(.72);
   check('第一道梁接合', s => s.level === 0 && s.locked);
-  run(1.8, ['up', 'left']);
+  run(.75, ['up', 'left']);
+  sounds.length=0;
+  knock(.45);
+  check('菱纹不是梁上的四瓣纹', s => s.atDiamond && sounds.includes('wrong') && !s.locked);
+  run(1.1,['up','left']);
   knock(.45);
   check('第二道榫头先转正', s => s.level === 1 && s.rotated && !s.locked);
   knock(.72);
@@ -92,6 +105,11 @@ function threshold(fps) {
     check('跳到第' + (step + 1) + '个落脚点', s => s.on === step + 1);
     if (step === 0) knock();
   }
+  knock();
+  check('两半窗花错开，取不到绳', s => !s.aligned && s.phase===1 && sounds.includes('wrong'));
+  if(fps===60)run(.28,['down']);
+  else run(.3,[],{x:1090,y:300});
+  check('滑动墨线合花', s => s.aligned);
   knock();
   check('解开绳结', s => s.phase === 2);
   run(1, ['down']);
