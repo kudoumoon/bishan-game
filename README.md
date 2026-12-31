@@ -14,6 +14,8 @@
 
 ## 独立网页试玩 · 守护篇
 
+[试玩第二关第一人称方案](eyes.html) · [看 27 秒实机演示](v2/screens/eye-demo.mp4) · [读玩法与对照试玩说明](v2/eyes/README.md)。从叩叩的眼睛看出去，游到两半花纹合拢的位置，叩响榫头，帮外婆修稳小凳。这个入口独立运行，不影响守护篇的关卡和存档。
+
 [打开守护篇](guardian.html) · [观看 21 秒环视与水墨转场演示](v2/screens/ink-orbit.mp4) · [浏览实机美术册](v2/art.md) · [独立配乐试听](docs/auditions/README.md)。网页版本沿用横版、纵深、双景的体验顺序，供团队试玩美术和叙事。Windows 版的制作顺序、关卡和引擎仍以[三册设计书](docs/production/README.md)为准。
 
 > 有一扇门，记得你小时候的身高。
