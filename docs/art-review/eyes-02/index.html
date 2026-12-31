@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>窗里有鱼 · 叩叩眼中的榫卯</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#11191e;color:#f6ebdc;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+  main{margin:auto;width:min(94vw, max(880px, (100dvh - 191px)*16/9), 1920px);padding:20px 0}
+  header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header{margin-bottom:15px}
+  h1{margin:0;font:normal 24px/1.4 "Songti SC",SimSun,serif;letter-spacing:.12em}
+  small,span{color:#d8b787;letter-spacing:.13em}
+  small{font-size:12px}
+  a{color:#c2d2d2;font-size:13px;text-underline-offset:5px}
+  figure{margin:0;background:#0c1317;touch-action:manipulation;user-select:none;cursor:pointer;-webkit-touch-callout:none}
+  img{display:block;width:100%;aspect-ratio:16/9;pointer-events:none}
+  img[hidden]{display:none}
+  nav{gap:0;border-bottom:1px solid #889da03b}
+  button{flex:1;background:none;border:0;color:#bbcbcf;padding:14px 0;font:inherit;cursor:pointer}
+  button span{font:13px Georgia,serif;margin-right:10px}
+  button[aria-pressed=true]{color:#ffdfac;box-shadow:inset 0 -2px #d8b787;background:#d8b7870d}
+  button:hover{color:white}
+  :focus-visible{outline:2px solid #d8b787;outline-offset:2px}
+  footer{padding-top:13px;font-size:13px;color:#94abaf}
+  output{color:#e5e5dc}
+  @media(max-width:740px){
+    h1{font-size:19px}
+    small{font-size:10px}
+    button{font-size:13px;padding:9px 0}
+    button span{display:block;margin:0 0 4px}
+    footer{display:block}
+    output{display:block;margin-bottom:6px}
+  }
+</style>
+<main>
+  <header>
+    <div>
+      <small>窗里有鱼　／　重庆璧山大圆祥博物馆</small>
+      <h1>贰　榫卯归位</h1>
+    </div>
+    <a href="still.jpg" target="_blank" rel="noopener">打开原尺寸 ↗</a>
+  </header>
+  <figure tabindex="0" aria-label="按住画面或空格对照，松开还原">
+    <img src="still.jpg" alt="叩叩眼中的木榫和榫眼，边缘浮着几颗映出天窗的泡泡" draggable="false">
+    <img src="jump.jpg" alt="起跳的一拍，青花鳍尖掠过画面底角，两侧升起细泡" hidden draggable="false">
+    <img src="inside.jpg" alt="从榫眼内望向透光的牡丹花窗，脚下的木阶留着四瓣纹" hidden draggable="false">
+    <img src="ink.jpg" alt="展厅淡入纸白，青墨显出木料内的插销和凹槽" hidden draggable="false">
+  </figure>
+  <nav aria-label="美术评审静帧">
+    <button aria-pressed="true"><span>01</span>常态游动</button>
+    <button aria-pressed="false"><span>02</span>起跳瞬间</button>
+    <button aria-pressed="false"><span>03</span>榫眼内部</button>
+    <button aria-pressed="false"><span>04</span>青花灵视</button>
+  </nav>
+  <footer>
+    <output aria-live="polite"></output>
+    <div>按住画面或空格对照，松开还原　·　左右键切图</div>
+  </footer>
+</main>
+<script>
+  const notes=[
+    '常态　·　天窗映在泡泡上，视野中央只留给两半花纹。',
+    '起跳　·　左右鳍尖错开一点，右鳍上带着叩叩的四瓣花。',
+    '榫眼内部　·　沿着四瓣印向光游，远处是第一关的牡丹窗。',
+    '青花灵视　·　让木纹淡下去，露出榫眼深处的插销。'
+  ];
+  const buttons=[...document.querySelectorAll('button')];
+  const images=[...document.images];
+  const frame=document.querySelector('figure');
+  let selected=0;
+  function display(i){
+    images.forEach((img,j)=>img.hidden=i!==j);
+    buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+    document.querySelector('a').href=images[i].src;
+    document.querySelector('output').textContent=notes[i];
+  }
+  function select(i){selected=(i+4)%4;display(selected)}
+  function compare(){display(selected===0?1:0)}
+  function restore(){display(selected)}
+  buttons.forEach((btn,i)=>btn.addEventListener('click',()=>select(i)));
+  frame.onpointerdown=e=>{
+    if(e.button!==0||!e.isPrimary)return;
+    frame.setPointerCapture(e.pointerId);
+    compare();
+  };
+  frame.onlostpointercapture=restore;
+  frame.oncontextmenu=e=>e.preventDefault();
+  window.onblur=restore;
+  window.onkeydown=e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.code==='Space'){e.preventDefault();if(!e.repeat)compare()}
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();select(selected+(e.key==='ArrowRight'?1:-1));
+    }
+    if(/^[1-4]$/.test(e.key))select(Number(e.key)-1);
+  };
+  window.onkeyup=e=>{if(e.code==='Space')restore()};
+  select(0);
+</script>
+</html>
