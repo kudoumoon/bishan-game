@@ -1,0 +1,188 @@
+{
+  "maya": {
+    "version": "2025",
+    "unit": "cm",
+    "parts": [
+      "SM_Seat",
+      "SM_Leg0",
+      "SM_Leg1",
+      "SM_Leg2",
+      "SM_MortiseLeg",
+      "SM_Rails",
+      "SM_LooseTenon",
+      "SM_Pin",
+      "SM_Knot"
+    ],
+    "triangles": 6032,
+    "bounds": [
+      -25,
+      0,
+      -13.5,
+      25,
+      31.5,
+      14.26
+    ],
+    "roundtrip": {
+      "meshes": 9,
+      "triangles": 6032,
+      "bounds": [
+        -25,
+        0,
+        -13.5,
+        25,
+        31.5,
+        14.26
+      ]
+    }
+  },
+  "ue": {
+    "version": "5.6.1-44394996+++UE5+Release-5.6",
+    "parts": {
+      "Joinery_SM_Seat": {
+        "min": [
+          -25,
+          -13.5,
+          25.54
+        ],
+        "max": [
+          25,
+          13.5,
+          31.5
+        ],
+        "materials": [
+          "Amber",
+          "Inlay",
+          "Walnut"
+        ]
+      },
+      "Joinery_SM_Leg0": {
+        "min": [
+          -21.87,
+          -11.87,
+          0
+        ],
+        "max": [
+          -16.13,
+          -6.13,
+          27.9
+        ],
+        "materials": [
+          "Walnut",
+          "Inlay"
+        ]
+      },
+      "Joinery_SM_Leg1": {
+        "min": [
+          16.13,
+          -11.87,
+          0
+        ],
+        "max": [
+          21.87,
+          -6.13,
+          27.9
+        ],
+        "materials": [
+          "Walnut",
+          "Inlay"
+        ]
+      },
+      "Joinery_SM_Leg2": {
+        "min": [
+          -21.87,
+          6.13,
+          0
+        ],
+        "max": [
+          -16.13,
+          11.87,
+          27.9
+        ],
+        "materials": [
+          "Walnut",
+          "Inlay"
+        ]
+      },
+      "Joinery_SM_MortiseLeg": {
+        "min": [
+          16.13,
+          6.13,
+          0
+        ],
+        "max": [
+          21.87,
+          11.99,
+          27.9
+        ],
+        "materials": [
+          "Walnut",
+          "Inlay"
+        ]
+      },
+      "Joinery_SM_Rails": {
+        "min": [
+          -20.725,
+          -10.775,
+          10.175
+        ],
+        "max": [
+          20.725,
+          7,
+          17.775
+        ],
+        "materials": [
+          "Amber"
+        ]
+      },
+      "Joinery_SM_LooseTenon": {
+        "min": [
+          -16,
+          6.6,
+          10
+        ],
+        "max": [
+          11.6,
+          11.58,
+          14
+        ],
+        "materials": [
+          "Amber",
+          "Inlay"
+        ]
+      },
+      "Joinery_SM_Pin": {
+        "min": [
+          12.89,
+          7.915,
+          14.4
+        ],
+        "max": [
+          15.01,
+          10.085,
+          20.41
+        ],
+        "materials": [
+          "Peg",
+          "Inlay"
+        ]
+      },
+      "Joinery_SM_Knot": {
+        "min": [
+          -8.21,
+          6.415,
+          9.81
+        ],
+        "max": [
+          3.109,
+          14.26,
+          14.19
+        ],
+        "materials": [
+          "Cord"
+        ]
+      }
+    }
+  },
+  "names_verified": true,
+  "bounds_verified_cm": true
+}
